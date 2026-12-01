@@ -83,7 +83,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 borderRadius: BorderRadius.circular(26),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.25),
+                    color: Colors.black.withOpacity(0.25),
                     blurRadius: 24,
                     offset: const Offset(0, 10),
                   ),
@@ -256,12 +256,14 @@ class MainShellScreen extends StatefulWidget {
 }
 
 class _MainShellScreenState extends State<MainShellScreen> {
-  // Tabs: 0 = ເວັບໄຊ, 1 = ໝວດໝູ່, 2 = ໜ້າຫຼັກ (Center FAB), 3 = ຖາມ-ຕອບ, 4 = ຕິດຕໍ່
   int _selectedIndex = 2;
   String _searchQuery = '';
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  void _openPortalWebView({String url = kBaseSiteUrl, String title = 'OZCIB.LA Portal'}) {
+  void _openPortalWebView({
+    String url = kBaseSiteUrl,
+    String title = 'OZCIB.LA Portal',
+  }) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => PortalWebViewPage(initialUrl: url, pageTitle: title),
@@ -294,11 +296,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
       body: IndexedStack(
         index: _selectedIndex == 0 ? 2 : _selectedIndex,
         children: [
-          const SizedBox.shrink(), // index 0 opens WebView directly
-          _buildCategoriesPage(), // index 1: ໝວດໝູ່
-          _buildHomeDashboard(), // index 2: ໜ້າຫຼັກ
-          _buildQaPage(), // index 3: ຖາມ-ຕອບ
-          _buildContactPage(), // index 4: ຕິດຕໍ່
+          const SizedBox.shrink(),
+          _buildCategoriesPage(),
+          _buildHomeDashboard(),
+          _buildQaPage(),
+          _buildContactPage(),
         ],
       ),
       floatingActionButton: SizedBox(
@@ -351,7 +353,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
               isActive: _selectedIndex == 1,
               onTap: () => _onSelectBottomTab(1),
             ),
-            const SizedBox(width: 56), // Space for center Home button
+            const SizedBox(width: 56),
             _buildNavItem(
               icon: Icons.chat_bubble_rounded,
               label: 'ຖາມ-ຕອບ',
@@ -512,7 +514,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Top Red Gradient Header with OZCIB.LA Portal Banner
           Container(
             width: double.infinity,
             decoration: const BoxDecoration(
@@ -536,7 +537,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
                 child: Column(
                   children: [
-                    // Top Action Bar
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -566,7 +566,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    // Brand Identity Row
                     Row(
                       children: [
                         Container(
@@ -577,7 +576,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.2),
+                                color: Colors.black.withOpacity(0.2),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
                               ),
@@ -617,9 +616,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       ],
                     ),
                     const SizedBox(height: 18),
-                    // OZCIB.LA PORTAL Direct Card
                     Material(
-                      color: Colors.white.withValues(alpha: 0.14),
+                      color: Colors.white.withOpacity(0.14),
                       borderRadius: BorderRadius.circular(18),
                       child: InkWell(
                         onTap: () => _openPortalWebView(),
@@ -630,7 +628,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.28),
+                              color: Colors.white.withOpacity(0.28),
                               width: 1,
                             ),
                           ),
@@ -665,7 +663,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                 width: 42,
                                 height: 42,
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.22),
+                                  color: Colors.white.withOpacity(0.22),
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
@@ -680,7 +678,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    // Carousel Indicator Dots
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -697,7 +694,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                           width: 6,
                           height: 5,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.45),
+                            color: Colors.white.withOpacity(0.45),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -706,7 +703,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                           width: 6,
                           height: 5,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.45),
+                            color: Colors.white.withOpacity(0.45),
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -717,14 +714,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
               ),
             ),
           ),
-
-          // Main Content Area
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Search Bar
                 Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -732,7 +726,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     border: Border.all(color: const Color(0xFFE5E7EB)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.03),
+                        color: Colors.black.withOpacity(0.03),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -760,7 +754,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 20),
                 const Text(
                   'ໝວດໝູ່ຫຼັກ',
@@ -771,8 +764,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-
-                // 3-Column Grid for the 6 Core Categories
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -788,15 +779,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     return _buildCategoryCard(cat);
                   },
                 ),
-
                 const SizedBox(height: 16),
-
-                // Full-width Red Banner Button: 108 ຖາມ-ຕອບ (Q&A)
                 Material(
                   color: const Color(0xFFB91C1C),
                   borderRadius: BorderRadius.circular(18),
                   elevation: 3,
-                  shadowColor: const Color(0xFFB91C1C).withValues(alpha: 0.35),
+                  shadowColor: const Color(0xFFB91C1C).withOpacity(0.35),
                   child: InkWell(
                     onTap: () => setState(() => _selectedIndex = 3),
                     borderRadius: BorderRadius.circular(18),
@@ -849,7 +837,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 22),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -876,8 +863,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   ],
                 ),
                 const SizedBox(height: 6),
-
-                // News & Updates Card
                 _buildNewsCard(
                   title: 'ສູນລວມຄວາມຮູ້ວິຊາການດ້ານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ OZCIB.LA',
                   subtitle:
@@ -913,7 +898,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
             border: Border.all(color: const Color(0xFFF3F4F6), width: 1.2),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
+                color: Colors.black.withOpacity(0.04),
                 blurRadius: 8,
                 offset: const Offset(0, 3),
               ),
@@ -1102,8 +1087,11 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     color: const Color(0xFFFEF2F2),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Icon(cat.icon,
-                      color: const Color(0xFFB91C1C), size: 28),
+                  child: Icon(
+                    cat.icon,
+                    color: const Color(0xFFB91C1C),
+                    size: 28,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -1193,8 +1181,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   style: const TextStyle(fontWeight: FontWeight.bold)),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text(cat.subtitle,
-                    style: const TextStyle(fontSize: 12)),
+                child:
+                    Text(cat.subtitle, style: const TextStyle(fontSize: 12)),
               ),
               trailing: const Icon(Icons.arrow_forward_ios_rounded,
                   size: 16, color: Color(0xFFB91C1C)),
@@ -1219,8 +1207,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 url: kBaseSiteUrl, title: '108 ຖາມ-ຕອບ ສະບັບເຕັມ'),
             icon: const Icon(Icons.open_in_new_rounded,
                 color: Colors.white, size: 18),
-            label: const Text('ສະບັບເຕັມ',
-                style: TextStyle(color: Colors.white)),
+            label:
+                const Text('ສະບັບເຕັມ', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -1266,8 +1254,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
               ),
               subtitle: Text(
                 item.category,
-                style: const TextStyle(
-                    fontSize: 11, color: Color(0xFFB91C1C)),
+                style:
+                    const TextStyle(fontSize: 11, color: Color(0xFFB91C1C)),
               ),
               children: [
                 Padding(
@@ -1530,4 +1518,3 @@ class _PortalWebViewPageState extends State<PortalWebViewPage> {
     );
   }
 }
-Analyzing
