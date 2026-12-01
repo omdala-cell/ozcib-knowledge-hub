@@ -28,8 +28,17 @@ jobs:
       - name: Initialize Android Platform Files
         run: |
           flutter create --platforms=android --org=la.ozcib --project-name=ozcib_knowledge_hub .
-          sed -i 's/android:label="ozcib_knowledge_hub"/android:label="OZCIB Knowledge Hub"/g' android/app/src/main/AndroidManifest.xml
-          sed -i '/<application/i \    <uses-permission android:name="android.permission.INTERNET"/>' android/app/src/main/AndroidManifest.xml
+          rm -rf test
+          python3 -c '
+          path = "android/app/src/main/AndroidManifest.xml"
+          with open(path, "r") as f:
+              content = f.read()
+          content = content.replace("android:label=\"ozcib_knowledge_hub\"", "android:label=\"OZCIB Knowledge Hub\"")
+          if "android.permission.INTERNET" not in content:
+              content = content.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application", 1)
+          with open(path, "w") as f:
+              f.write(content)
+          '
 
       - name: Get Flutter Dependencies
         run: flutter pub get
