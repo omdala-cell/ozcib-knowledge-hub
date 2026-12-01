@@ -7,7 +7,7 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
-      statusBarColor: Color(0xFF991B1B),
+      statusBarColor: Color(0xFF7F1D1D),
       statusBarIconBrightness: Brightness.light,
     ),
   );
@@ -76,14 +76,14 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width: 100,
-              height: 100,
+              width: 104,
+              height: 104,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(26),
+                borderRadius: BorderRadius.circular(28),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.25),
+                    color: Colors.black.withOpacity(0.28),
                     blurRadius: 24,
                     offset: const Offset(0, 10),
                   ),
@@ -93,15 +93,15 @@ class _SplashScreenState extends State<SplashScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(Icons.shield_rounded,
-                      size: 42, color: Color(0xFFB91C1C)),
+                      size: 44, color: Color(0xFFB91C1C)),
                   SizedBox(height: 2),
                   Text(
-                    'OZCIB',
+                    'OZCIB.LA',
                     style: TextStyle(
                       color: Color(0xFF7F1D1D),
                       fontWeight: FontWeight.w900,
-                      fontSize: 16,
-                      letterSpacing: 1.2,
+                      fontSize: 15,
+                      letterSpacing: 1.0,
                     ),
                   ),
                 ],
@@ -113,7 +113,7 @@ class _SplashScreenState extends State<SplashScreen> {
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 22,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w900,
                 letterSpacing: 0.8,
               ),
             ),
@@ -121,11 +121,12 @@ class _SplashScreenState extends State<SplashScreen> {
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 32),
               child: Text(
-                'ຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+                'ສູນລວມຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ\nສປປ ລາວ • ອາຊຽນ • ສາກົນ',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Color(0xFFFEE2E2),
-                  fontSize: 14,
+                  fontSize: 13.5,
+                  height: 1.45,
                 ),
               ),
             ),
@@ -145,108 +146,359 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 }
 
-class KnowledgeCategory {
+// ============================================================================
+// DATA MODELS BASED ON OZCIB.LA GOOGLE SITE ARCHITECTURE
+// ============================================================================
+
+const String kHomeUrl = 'https://sites.google.com/view/ozcib-la/home';
+
+class SubTopic {
   final String title;
   final String subtitle;
-  final IconData icon;
   final String url;
-  final bool hasLaoFlagBadge;
+  final String tag;
 
-  const KnowledgeCategory({
+  const SubTopic({
     required this.title,
     required this.subtitle,
+    this.url = kHomeUrl,
+    this.tag = '',
+  });
+}
+
+class KnowledgePillar {
+  final String id;
+  final String title;
+  final String shortTitle;
+  final String description;
+  final IconData icon;
+  final String badgeText;
+  final List<SubTopic> subTopics;
+
+  const KnowledgePillar({
+    required this.id,
+    required this.title,
+    required this.shortTitle,
+    required this.description,
     required this.icon,
-    required this.url,
-    this.hasLaoFlagBadge = false,
+    required this.badgeText,
+    required this.subTopics,
   });
 }
 
 class QaItem {
+  final String group; // 'Lao', 'ASEAN', 'Global'
   final String category;
   final String question;
   final String answer;
 
   const QaItem({
+    required this.group,
     required this.category,
     required this.question,
     required this.answer,
   });
 }
 
-const String kBaseSiteUrl = 'https://sites.google.com/view/ozcib-la/home';
+class GlossaryItem {
+  final String term;
+  final String laoTitle;
+  final String definition;
 
-const List<KnowledgeCategory> kMainCategories = [
-  KnowledgeCategory(
+  const GlossaryItem({
+    required this.term,
+    required this.laoTitle,
+    required this.definition,
+  });
+}
+
+const List<KnowledgePillar> kSitePillars = [
+  KnowledgePillar(
+    id: 'general_cib',
     title: 'ຄວາມຮູ້ທົ່ວໄປ CIB',
-    subtitle: 'ພື້ນຖານ, ບົດບາດ ແລະ ຄວາມສຳຄັນຂອງລະບົບຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+    shortTitle: 'ຄວາມຮູ້ທົ່ວໄປ CIB',
+    description:
+        'ຫຼັກສູດ 7 Days ເຂົ້າໃຈວຽກງານ CIB, ຫຼັກສູດ CIB Professional Certification 12 ໂມດູນ ແລະ ວັດຈະນານຸກົມ CIB Glossary',
     icon: Icons.menu_book_rounded,
-    url: kBaseSiteUrl,
+    badgeText: '12 ໂມດູນ',
+    subTopics: [
+      SubTopic(
+        title: '7 Days ເຂົ້າໃຈວຽກງານ CIB',
+        subtitle: 'ຫຼັກສູດເລັ່ງລັດ 7 ວັນ ເຂົ້າໃຈລະບົບຂໍ້ມູນຂ່າວສານສິນເຊື່ອຢ່າງເປັນລະບົບ',
+        tag: '7 DAYS',
+      ),
+      SubTopic(
+        title: 'CIB Professional Certification (12 ໂມດູນ)',
+        subtitle: '1. ພື້ນຖານ CIB • 2. ກອບນິຕິກຳ • 3. ການຄຸ້ມຄອງຂໍ້ມູນ • 4. ຄຸນນະພາບຂໍ້ມູນ',
+        tag: 'CERTIFICATION',
+      ),
+      SubTopic(
+        title: 'ລະບົບລາຍງານ & ຄະແນນສິນເຊື່ອ (ໂມດູນ 5–8)',
+        subtitle: '5. ລະບົບລາຍງານ • 6. Credit Scoring • 7. ຄວາມສ່ຽງຂໍ້ມູນ • 8. CIB Governance',
+        tag: 'CERTIFICATION',
+      ),
+      SubTopic(
+        title: 'ຄວາມປອດໄພ, ສິດເຈົ້າຂອງຂໍ້ມູນ & Credit Intelligence (9–12)',
+        subtitle: '9. ຄວາມປອດໄພ • 10. ສິດເຈົ້າຂອງຂໍ້ມູນ • 11. ການກວດກາ • 12. Credit Intelligence',
+        tag: 'CERTIFICATION',
+      ),
+      SubTopic(
+        title: 'CIB Glossary (ຄຳສັບວິຊາການ)',
+        subtitle: 'ລວມຄຳສັບເຕັກນິກ ແລະ ນິຍາມມາດຕະຖານໃນວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+        tag: 'GLOSSARY',
+      ),
+    ],
   ),
-  KnowledgeCategory(
+  KnowledgePillar(
+    id: 'lao_cib',
+    title: 'ວຽກງານສິນເຊື່ອ ສປປ ລາວ',
+    shortTitle: 'CIB ສປປ ລາວ',
+    description:
+        'ກອບນິຕິກຳແຫ່ງຊາດ (ດຳລັດ 224/ນຍ, ຂໍ້ຕົກລົງ 115/ທຫລ), ບໍລິສັດ ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ແຫ່ງ ສປປ ລາວ (LCIC) ແລະ 108 Q&A',
+    icon: Icons.account_balance_rounded,
+    badgeText: 'LAO PDR',
+    subTopics: [
+      SubTopic(
+        title: 'ດຳລັດ 224/ນຍ',
+        subtitle: 'ດຳລັດວ່າດ້ວຍວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ແຫ່ງ ສປປ ລາວ',
+        tag: 'ນິຕິກຳຫຼັກ',
+      ),
+      SubTopic(
+        title: 'ຂໍ້ຕົກລົງ 115/ທຫລ',
+        subtitle: 'ຂໍ້ຕົກລົງວ່າດ້ວຍການຄຸ້ມຄອງ ແລະ ການເຄື່ອນໄຫວວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+        tag: 'ທຫລ',
+      ),
+      SubTopic(
+        title: 'ບໍລິສັດ ຂສລ (LCIC)',
+        subtitle: 'ໂຄງສ້າງ, ພາລະບົດບາດ ແລະ ການບໍລິການຂອງ ບໍລິສັດ ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ແຫ່ງ ສປປ ລາວ',
+        tag: 'LCIC',
+      ),
+      SubTopic(
+        title: '108 Q&A ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ລາວ',
+        subtitle: 'ລວມ 108 ຄຳຖາມ-ຄຳຕອບ ກ່ຽວກັບການນຳໃຊ້ ແລະ ລະບຽບການ CIB ໃນ ສປປ ລາວ',
+        tag: '108 Q&A',
+      ),
+    ],
+  ),
+  KnowledgePillar(
+    id: 'asean_cib',
     title: 'ລະບົບຂໍ້ມູນສິນເຊື່ອ ASEAN',
-    subtitle: 'ການເຊື່ອມໂຍງ ແລະ ແລກປ່ຽນຂໍ້ມູນສິນເຊື່ອໃນພາກພື້ນອາຊຽນ (ACRN)',
+    shortTitle: 'CIB ASEAN',
+    description:
+        'ສຶກສາລະບົບ Credit Bureau ໃນ 9 ປະເທດອາຊຽນ, ການຈັດອັນດັບ ASEAN Ranking ແລະ 108 Q&A CIB\'s ASEAN',
     icon: Icons.hub_rounded,
-    url: kBaseSiteUrl,
+    badgeText: '9 ປະເທດ',
+    subTopics: [
+      SubTopic(
+        title: 'ສິງກະໂປ • ມາເລເຊຍ • ໄທ',
+        subtitle: 'CBS Singapore, CCRIS/CTOS Malaysia ແລະ NCB Thailand',
+        tag: 'ASEAN-3',
+      ),
+      SubTopic(
+        title: 'ອິນໂດເນເຊຍ • ຟີລິບປິນ • ຫວຽດນາມ',
+        subtitle: 'SLIK OJK Indonesia, CIC Philippines ແລະ CIC Vietnam',
+        tag: 'ASEAN-6',
+      ),
+      SubTopic(
+        title: 'ບຣູນາຍ • ກຳປູເຈຍ • ມຽນມາ',
+        subtitle: 'BCBS Brunei, CBC Cambodia ແລະ MMCB Myanmar',
+        tag: 'ASEAN-9',
+      ),
+      SubTopic(
+        title: 'ASEAN Ranking',
+        subtitle: 'ການປຽບທຽບ ແລະ ຈັດອັນດັບຄວາມເຂັ້ມແຂງຂອງລະບົບຂໍ້ມູນສິນເຊື່ອໃນອາຊຽນ',
+        tag: 'RANKING',
+      ),
+      SubTopic(
+        title: '108 Q&A CIB\'s ASEAN',
+        subtitle: '108 ຄຳຖາມ-ຄຳຕອບ ກ່ຽວກັບເຄືອຂ່າຍຂໍ້ມູນສິນເຊື່ອອາຊຽນ (ACRN)',
+        tag: '108 Q&A',
+      ),
+    ],
   ),
-  KnowledgeCategory(
-    title: 'ນິຕິກຳ & ຂໍ້ຕົກລົງ',
-    subtitle: 'ດຳລັດ 224/ນຍ, ຂໍ້ຕົກລົງ 115/ທຫລ ແລະ ລະບຽບການກ່ຽວຂ້ອງ',
-    icon: Icons.gavel_rounded,
-    url: kBaseSiteUrl,
-  ),
-  KnowledgeCategory(
+  KnowledgePillar(
+    id: 'global_cib',
     title: 'ລະບົບຂໍ້ມູນສິນເຊື່ອສາກົນ',
-    subtitle: 'ມາດຕະຖານ Credit Bureau & Credit Registry ໃນລະດັບສາກົນ',
+    shortTitle: 'CIB ສາກົນ',
+    description:
+        'ຖອດຖອນບົດຮຽນລະບົບຂໍ້ມູນສິນເຊື່ອຈາກ 9 ມະຫາອຳນາດ ແລະ ພາກພື້ນທົ່ວໂລກ ພ້ອມ 108 Q&A CIB ສາກົນ',
     icon: Icons.public_rounded,
-    url: kBaseSiteUrl,
+    badgeText: '9 ພາກພື້ນ',
+    subTopics: [
+      SubTopic(
+        title: 'ອາເມລິກາ • ສະຫະພາບເອີຣົບ • ລັດເຊຍ',
+        subtitle: 'Equifax/Experian/TransUnion (USA), AnaCredit (EU) ແລະ NBKI (Russia)',
+        tag: 'GLOBAL',
+      ),
+      SubTopic(
+        title: 'ສປ ຈີນ • ສສ ເກົາຫຼີ • ຍີ່ປຸ່ນ',
+        subtitle: 'PBOC CRC (China), KCB/NICE (Korea) ແລະ CIC/JICC (Japan)',
+        tag: 'EAST ASIA',
+      ),
+      SubTopic(
+        title: 'ອິນເດຍ • ບຣາຊິລ • ອາຟຣິກາໃຕ້',
+        subtitle: 'TransUnion CIBIL (India), Serasa Experian (Brazil) ແລະ NCR (South Africa)',
+        tag: 'BRICS',
+      ),
+      SubTopic(
+        title: '108 Q&A CIB ສາກົນ',
+        subtitle: '108 ຄຳຖາມ-ຄຳຕອບ ມາດຕະຖານສາກົນ World Bank / BIS Credit Reporting',
+        tag: '108 Q&A',
+      ),
+    ],
   ),
-  KnowledgeCategory(
-    title: 'ລະບົບຂໍ້ມູນຂ່າວສານ ຂອງ ສປປ ລາວ',
-    subtitle: 'ໂຄງສ້າງການດຳເນີນງານ, ບົດລາຍງານສິນເຊື່ອ ແລະ Credit Scoring ໃນລາວ',
-    icon: Icons.storage_rounded,
-    url: kBaseSiteUrl,
-    hasLaoFlagBadge: true,
+  KnowledgePillar(
+    id: 'cert_12',
+    title: 'CIB Professional Certification',
+    shortTitle: '12 ໂມດູນວິຊາຊີບ',
+    description:
+        'ຫຼັກສູດມາດຕະຖານວິຊາຊີບ 12 ໂມດູນ ຕັ້ງແຕ່ພື້ນຖານ CIB ຈົນເຖິງ Credit Intelligence',
+    icon: Icons.workspace_premium_rounded,
+    badgeText: 'PRO',
+    subTopics: [
+      SubTopic(title: '1. ພື້ນຖານລະບົບຂໍ້ມູນຂ່າວສານສິນເຊື່ອ', subtitle: 'ໂຄງສ້າງ ແລະ ກົນໄກການເຮັດວຽກຂອງ CIB'),
+      SubTopic(title: '2. ກອບນິຕິກຳ CIB', subtitle: 'ກົດໝາຍ, ດຳລັດ ແລະ ລະບຽບການຄຸ້ມຄອງ'),
+      SubTopic(title: '3. ການຄຸ້ມຄອງຂໍ້ມູນຂ່າວສານສິນເຊື່ອ', subtitle: 'ການເກັບກຳ, ການສົ່ງ ແລະ ການປັບປຸງຂໍ້ມູນ'),
+      SubTopic(title: '4. ຄຸນນະພາບຂໍ້ມູນຂ່າວສານສິນເຊື່ອ', subtitle: 'Data Accuracy, Completeness & Validation'),
+      SubTopic(title: '5. ລະບົບລາຍງານຂໍ້ມູນສິນເຊື່ອ', subtitle: 'ໂຄງສ້າງ Credit Report ແລະ ການອ່ານບົດລາຍງານ'),
+      SubTopic(title: '6. ລະບົບຄະແນນສິນເຊື່ອ (Credit Scoring)', subtitle: 'ແບບຈຳລອງຄະແນນສິນເຊື່ອ ແລະ ການປະເມີນຄວາມສ່ຽງ'),
+      SubTopic(title: '7. ຄວາມສ່ຽງຂໍ້ມູນສິນເຊື່ອ', subtitle: 'Operational, Reputational & Compliance Risk'),
+      SubTopic(title: '8. CIB Governance', subtitle: 'ການກຳກັບດູແລກິດຈະການທີ່ດີຂອງອົງກອນ CIB'),
+      SubTopic(title: '9. ຄວາມປອດໄພຂໍ້ມູນສິນເຊື່ອ', subtitle: 'Cybersecurity, Encryption & Data Protection'),
+      SubTopic(title: '10. ສິດຂອງເຈົ້າຂອງຂໍ້ມູນສິນເຊື່ອ', subtitle: 'ການກວດສອບປະຫວັດ ແລະ ການຮ້ອງຂໍແກ້ໄຂຂໍ້ມູນ'),
+      SubTopic(title: '11. ການກວດກາ ແລະ ກຳກັບດູແລ', subtitle: 'ບົດບາດການກວດກາຂອງທະນາຄານກາງ'),
+      SubTopic(title: '12. Credit Intelligence', subtitle: 'ການນຳໃຊ້ Big Data & AI ວິເຄາະຂໍ້ມູນສິນເຊື່ອ'),
+    ],
   ),
-  KnowledgeCategory(
+  KnowledgePillar(
+    id: 'legal_standards',
     title: 'ນິຕິກຳ ແລະ ຫຼັກການສາກົນ',
-    subtitle: 'General Principles for Credit Reporting (World Bank / BIS)',
-    icon: Icons.balance_rounded,
-    url: kBaseSiteUrl,
+    shortTitle: 'ນິຕິກຳ & ຫຼັກການ',
+    description:
+        'ສັງລວມດຳລັດ 224/ນຍ, ຂໍ້ຕົກລົງ 115/ທຫລ ແລະ ຫຼັກການສາກົນສຳລັບລະບົບລາຍງານສິນເຊື່ອ',
+    icon: Icons.gavel_rounded,
+    badgeText: 'LEGAL',
+    subTopics: [
+      SubTopic(
+        title: 'ດຳລັດ 224/ນຍ',
+        subtitle: 'ນິຕິກຳລະດັບລັດຖະບານວ່າດ້ວຍວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+        tag: 'ສປປ ລາວ',
+      ),
+      SubTopic(
+        title: 'ຂໍ້ຕົກລົງ 115/ທຫລ',
+        subtitle: 'ລະບຽບການຄຸ້ມຄອງ ແລະ ການເຄື່ອນໄຫວຂອງ ທະນາຄານແຫ່ງ ສປປ ລາວ',
+        tag: 'ທຫລ',
+      ),
+      SubTopic(
+        title: 'ຫຼັກການສາກົນ (General Principles)',
+        subtitle: '5 ຫຼັກການສາກົນຂອງທະນາຄານໂລກ (World Bank) ສຳລັບ Credit Reporting',
+        tag: 'WORLD BANK',
+      ),
+    ],
   ),
 ];
 
-const List<QaItem> kSampleQaItems = [
+const List<String> kSevenDaysPlan = [
+  'Day 1: ຄວາມຮູ້ພື້ນຖານ ແລະ ຄວາມສຳຄັນຂອງ CIB ຕໍ່ລະບົບການເງິນ',
+  'Day 2: ໂຄງສ້າງການເຮັດວຽກ ລະຫວ່າງ ທະນາຄານກາງ, ສະຖາບັນການເງິນ ແລະ LCIC',
+  'Day 3: ກອບນິຕິກຳຫຼັກ (ດຳລັດ 224/ນຍ ແລະ ຂໍ້ຕົກລົງ 115/ທຫລ)',
+  'Day 4: ວິທີອ່ານ ແລະ ວິເຄາະບົດລາຍງານສິນເຊື່ອ (Credit Report)',
+  'Day 5: ຫຼັກການຄຳນວນຄະແນນສິນເຊື່ອ (Credit Scoring & Rating)',
+  'Day 6: ການຄຸ້ມຄອງຄຸນນະພາບຂໍ້ມູນ, ຄວາມປອດໄພ ແລະ ສິດຂອງເຈົ້າຂອງຂໍ້ມູນ',
+  'Day 7: ທິດທາງການເຊື່ອມໂຍງ CIB ໃນພາກພື້ນ ASEAN ແລະ ສາກົນ',
+];
+
+const List<QaItem> kAllQaItems = [
+  // Lao PDR Q&A
   QaItem(
-    category: 'ຄວາມຮູ້ທົ່ວໄປ CIB',
-    question: 'ລະບົບຂໍ້ມູນຂ່າວສານສິນເຊື່ອ (Credit Information Bureau) ແມ່ນຫຍັງ?',
+    group: 'Lao',
+    category: '108 Q&A ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ລາວ',
+    question: 'ບໍລິສັດ ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ແຫ່ງ ສປປ ລາວ (LCIC) ມີພາລະບົດບາດຫຼັກແນວໃດ?',
     answer:
-        'ແມ່ນໂຄງລ່າງພື້ນຖານທາງການເງິນທີ່ເຮັດໜ້າທີ່ເກັບກຳ, ສັງລວມ, ວິເຄາະ ແລະ ສະໜອງຂໍ້ມູນປະຫວັດສິນເຊື່ອ ແລະ ການຊຳລະໜີ້ຂອງບຸກຄົນ ແລະ ນິຕິບຸກຄົນ ໃຫ້ແກ່ສະຖາບັນການເງິນສະມາຊິກ ເພື່ອປະເມີນຄວາມສ່ຽງກ່ອນອະນຸມັດສິນເຊື່ອ.',
+        'LCIC ເຮັດໜ້າທີ່ເປັນສູນກາງເກັບກຳ, ສັງລວມ, ປຸງແຕ່ງ ແລະ ສະໜອງຂໍ້ມູນປະຫວັດສິນເຊື່ອຂອງບຸກຄົນ ແລະ ນິຕິບຸກຄົນ ໃຫ້ແກ່ທະນາຄານທຸລະກິດ ແລະ ສະຖາບັນການເງິນສະມາຊິກ ເພື່ອຊ່ວຍຫຼຸດຜ່ອນຄວາມສ່ຽງດ້ານສິນເຊື່ອ ແລະ ສະໜັບສະໜູນການເຂົ້າເຖິງແຫຼ່ງທຶນ.',
   ),
   QaItem(
-    category: 'ນິຕິກຳ & ຂໍ້ຕົກລົງ',
-    question: 'ນິຕິກຳຫຼັກທີ່ຄຸ້ມຄອງວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ຢູ່ ສປປ ລາວ ມີຫຍັງແດ່?',
+    group: 'Lao',
+    category: '108 Q&A ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ລາວ',
+    question: 'ດຳລັດ 224/ນຍ ແລະ ຂໍ້ຕົກລົງ 115/ທຫລ ກຳນົດກ່ຽວກັບຫຍັງ?',
     answer:
-        'ປະກອບມີ ດຳລັດວ່າດ້ວຍວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ສະບັບເລກທີ 224/ນຍ ແລະ ຂໍ້ຕົກລົງວ່າດ້ວຍການຄຸ້ມຄອງ ແລະ ການເຄື່ອນໄຫວວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ສະບັບເລກທີ 115/ທຫລ.',
+        'ເປັນກອບນິຕິກຳຫຼັກທີ່ກຳນົດຫຼັກການ, ລະບຽບການ, ມາດຕະການຄຸ້ມຄອງ, ສິດ ແລະ ພັນທະຂອງຜູ້ໃຫ້ບໍລິການຂໍ້ມູນສິນເຊື່ອ, ສະຖາບັນການເງິນສະມາຊິກ ແລະ ເຈົ້າຂອງຂໍ້ມູນ ໃນ ສປປ ລາວ.',
   ),
   QaItem(
-    category: 'ລະບົບຂໍ້ມູນຂ່າວສານ ຂອງ ສປປ ລາວ',
-    question: 'ຂໍ້ມູນໃນບົດລາຍງານສິນເຊື່ອ (Credit Report) ຖືກເກັບຮັກສາໄວ້ດົນປານໃດ?',
+    group: 'Lao',
+    category: '108 Q&A ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ລາວ',
+    question: 'ເຈົ້າຂອງຂໍ້ມູນສາມາດຂໍກວດສອບປະຫວັດສິນເຊື່ອຂອງຕົນເອງໄດ້ບໍ່?',
     answer:
-        'ປະຫວັດການຊຳລະສິນເຊື່ອຈະຖືກສະແດງຢ້ອນຫຼັງຕາມໄລຍະເວລາທີ່ກຳນົດໄວ້ໃນລະບຽບການ (ໂດຍທົ່ວໄປ 3-5 ປີ ຫຼັງຈາກປິດບັນຊີສິນເຊື່ອ) ເພື່ອໃຫ້ສະຖາບັນການເງິນເຫັນພຶດຕິກຳທາງການເງິນຢ່າງຮອບດ້ານ.',
+        'ໄດ້. ຕາມລະບຽບການ, ບຸກຄົນ ຫຼື ນິຕິບຸກຄົນ ມີສິດຮ້ອງຂໍກວດສອບບົດລາຍງານສິນເຊື່ອຂອງຕົນເອງ ແລະ ມີສິດຮ້ອງຂໍໃຫ້ແກ້ໄຂ ຫາກພົບວ່າຂໍ້ມູນບໍ່ຖືກຕ້ອງຕາມຄວາມເປັນຈິງ.',
+  ),
+  // ASEAN Q&A
+  QaItem(
+    group: 'ASEAN',
+    category: '108 Q&A CIB\'s ASEAN',
+    question: 'ລະບົບຂໍ້ມູນສິນເຊື່ອໃນກຸ່ມປະເທດ ASEAN ແບ່ງອອກເປັນຈັກຮູບແບບ?',
+    answer:
+        'ແບ່ງອອກເປັນ 2 ຮູບແບບຫຼັກຄື: 1. Public Credit Registry (PCR) ທີ່ບໍລິຫານໂດຍທະນາຄານກາງ (ເຊັ່ນ: ມາເລເຊຍ, ອິນໂດເນເຊຍ, ຫວຽດນາມ) ແລະ 2. Private/Joint-Venture Credit Bureau (ເຊັ່ນ: ສິງກະໂປ, ໄທ, ກຳປູເຈຍ, ສປປ ລາວ).',
   ),
   QaItem(
-    category: 'ລະບົບຂໍ້ມູນສິນເຊື່ອ ASEAN',
-    question: 'ເຄືອຂ່າຍຂໍ້ມູນສິນເຊື່ອອາຊຽນ (ACRN) ມີບົດບາດແນວໃດ?',
+    group: 'ASEAN',
+    category: '108 Q&A CIB\'s ASEAN',
+    question: 'ASEAN Credit Reporting Network (ACRN) ມີເປົ້າໝາຍຫຍັງ?',
     answer:
-        'ASEAN Credit Reporting Network (ACRN) ເປັນເວທີຮ່ວມມືລະຫວ່າງບັນດາອົງກອນຂໍ້ມູນຂ່າວສານສິນເຊື່ອໃນປະເທດສະມາຊິກອາຊຽນ ເພື່ອແລກປ່ຽນບົດຮຽນ, ຍົກລະດັບມາດຕະຖານ ແລະ ກຽມຄວາມພ້ອມການເຊື່ອມໂຍງຂໍ້ມູນຂ້າມແດນ.',
+        'ເພື່ອສົ່ງເສີມການຮ່ວມມື, ການແລກປ່ຽນບົດຮຽນທາງດ້ານເຕັກນິກ ແລະ ການສ້າງມາດຕະຖານຂໍ້ມູນສິນເຊື່ອໃຫ້ສອດຄ່ອງກັນໃນພາກພື້ນອາຊຽນ ຮອງຮັບການເຊື່ອມໂຍງການຄ້າ ແລະ ການເງິນຂ້າມແດນ.',
+  ),
+  // Global Q&A
+  QaItem(
+    group: 'Global',
+    category: '108 Q&A CIB ສາກົນ',
+    question: 'ຄວາມແຕກຕ່າງລະຫວ່າງ Credit Bureau ແລະ Credit Registry ແມ່ນຫຍັງ?',
+    answer:
+        'Credit Registry ມັກສ້າງຕັ້ງໂດຍທະນາຄານກາງເພື່ອຈຸດປະສົງການກຳກັບດູແລສະຖຽນລະພາບລະບົບການເງິນ (Supervision), ສ່ວນ Credit Bureau ເນັ້ນການໃຫ້ບໍລິການຂໍ້ມູນລະອຽດ ແລະ Credit Scoring ເພື່ອການຕັດສິນໃຈອະນຸມັດສິນເຊື່ອຂອງສະຖາບັນການເງິນ.',
   ),
   QaItem(
-    category: 'ນິຕິກຳ ແລະ ຫຼັກການສາກົນ',
-    question: 'ຫຼັກການສາກົນຂອງທະນາຄານໂລກ (World Bank General Principles) ເນັ້ນໃສ່ຫຍັງ?',
+    group: 'Global',
+    category: '108 Q&A CIB ສາກົນ',
+    question: 'Alternative Data ໃນວຽກງານ Credit Scoring ຍຸກໃໝ່ແມ່ນຫຍັງ?',
     answer:
-        'ເນັ້ນໃສ່ 5 ຫຼັກການສຳຄັນຄື: 1. ຄວາມຖືກຕ້ອງ ແລະ ຄົບຖ້ວນຂອງຂໍ້ມູນ, 2. ຄວາມປອດໄພ ແລະ ປະສິດທິພາບຂອງລະບົບ, 3. ການຄຸ້ມຄອງບໍລິຫານ ແລະ ການບໍລິຫານຄວາມສ່ຽງ, 4. ກອບນິຕິກຳ ແລະ ການປົກປ້ອງສິດຂອງເຈົ້າຂອງຂໍ້ມູນ, 5. ການເຊື່ອມໂຍງຂ້າມແດນ.',
+        'ແມ່ນຂໍ້ມູນທາງເລືອກນອກເໜືອຈາກປະຫວັດເງິນກູ້ທະນາຄານ ເຊັ່ນ: ປະຫວັດການຊຳລະຄ່າໄຟຟ້າ, ນ້ຳປະປາ, ໂທລະສັບ ຫຼື ທຸລະກຳດິຈິຕອນ ເຊິ່ງຊ່ວຍໃຫ້ຜູ້ທີ່ບໍ່ເຄີຍກູ້ຢືມທະນາຄານ (Thin-file) ສາມາດມີຄະແນນສິນເຊື່ອໄດ້.',
   ),
 ];
+
+const List<GlossaryItem> kGlossaryItems = [
+  GlossaryItem(
+    term: 'CIB (Credit Information Bureau)',
+    laoTitle: 'ອົງກອນຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+    definition:
+        'ໜ່ວຍງານທີ່ເກັບກຳ ແລະ ສະໜອງຂໍ້ມູນປະຫວັດສິນເຊື່ອຂອງຜູ້ກູ້ຢືມໃຫ້ແກ່ສະຖາບັນການເງິນສະມາຊິກ.',
+  ),
+  GlossaryItem(
+    term: 'Credit Scoring',
+    laoTitle: 'ລະບົບຄະແນນສິນເຊື່ອ',
+    definition:
+        'ການນຳໃຊ້ແບບຈຳລອງທາງສະຖິຕິ ແລະ AI ຄຳນວນຄະແນນຄວາມໜ້າເຊື່ອຖືໃນການຊຳລະໜີ້ຂອງລູກຄ້າ.',
+  ),
+  GlossaryItem(
+    term: 'NPL (Non-Performing Loan)',
+    laoTitle: 'ໜີ້ທວງຍາກ / ໜີ້ບໍ່ເກີດດອກອອກຜົນ',
+    definition:
+        'ສິນເຊື່ອທີ່ຜູ້ກູ້ຢືມຄ້າງຊຳລະເງິນຕົ້ນ ຫຼື ດອກເບ້ຍເກີນກຳນົດເວລາຕາມລະບຽບການ (ໂດຍທົ່ວໄປເກີນ 90 ວັນ).',
+  ),
+  GlossaryItem(
+    term: 'Data Subject',
+    laoTitle: 'ເຈົ້າຂອງຂໍ້ມູນສິນເຊື່ອ',
+    definition:
+        'ບຸກຄົນ ຫຼື ນິຕິບຸກຄົນ ທີ່ມີຂໍ້ມູນປະຫວັດສິນເຊື່ອຖືກບັນທຶກໄວ້ໃນຖານຂໍ້ມູນຂອງ CIB.',
+  ),
+  GlossaryItem(
+    term: 'Credit Intelligence',
+    laoTitle: 'ຄວາມສະຫຼາດທາງດ້ານຂໍ້ມູນສິນເຊື່ອ',
+    definition:
+        'ການວິເຄາະຂໍ້ມູນຂັ້ນສູງເພື່ອຄາດຄະເນແນວໂນ້ມຄວາມສ່ຽງ ແລະ ໂອກາດທາງການເງິນ.',
+  ),
+];
+
+// ============================================================================
+// MAIN SHELL SCREEN
+// ============================================================================
 
 class MainShellScreen extends StatefulWidget {
   const MainShellScreen({super.key});
@@ -256,12 +508,14 @@ class MainShellScreen extends StatefulWidget {
 }
 
 class _MainShellScreenState extends State<MainShellScreen> {
+  // 0: WebView, 1: ຫຼັກສູດ/ໝວດໝູ່, 2: ໜ້າຫຼັກ, 3: 324 Q&A, 4: ຕິດຕໍ່
   int _selectedIndex = 2;
   String _searchQuery = '';
+  final Set<int> _completedDays = {0}; // Day 1 checked by default to inspire user
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   void _openPortalWebView({
-    String url = kBaseSiteUrl,
+    String url = kHomeUrl,
     String title = 'OZCIB.LA Portal',
   }) {
     Navigator.of(context).push(
@@ -271,7 +525,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
-  Future<void> _openExternalUrl(String url) async {
+  Future<void> _launchExternal(String url) async {
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -280,7 +534,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
 
   void _onSelectBottomTab(int index) {
     if (index == 0) {
-      _openPortalWebView(url: kBaseSiteUrl, title: 'OZCIB.LA Portal');
+      _openPortalWebView(url: kHomeUrl, title: 'OZCIB.LA Portal');
       return;
     }
     setState(() {
@@ -297,9 +551,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
         index: _selectedIndex == 0 ? 2 : _selectedIndex,
         children: [
           const SizedBox.shrink(),
-          _buildCategoriesPage(),
+          _buildCurriculumAndGlossaryPage(),
           _buildHomeDashboard(),
-          _buildQaPage(),
+          _buildQaHubPage(),
           _buildContactPage(),
         ],
       ),
@@ -348,20 +602,20 @@ class _MainShellScreenState extends State<MainShellScreen> {
               onTap: () => _onSelectBottomTab(0),
             ),
             _buildNavItem(
-              icon: Icons.grid_view_rounded,
-              label: 'ໝວດໝູ່',
+              icon: Icons.school_rounded,
+              label: 'ຫຼັກສູດ',
               isActive: _selectedIndex == 1,
               onTap: () => _onSelectBottomTab(1),
             ),
             const SizedBox(width: 56),
             _buildNavItem(
-              icon: Icons.chat_bubble_rounded,
-              label: 'ຖາມ-ຕອບ',
+              icon: Icons.quiz_rounded,
+              label: '324 Q&A',
               isActive: _selectedIndex == 3,
               onTap: () => _onSelectBottomTab(3),
             ),
             _buildNavItem(
-              icon: Icons.phone_in_talk_rounded,
+              icon: Icons.contact_phone_rounded,
               label: 'ຕິດຕໍ່',
               isActive: _selectedIndex == 4,
               onTap: () => _onSelectBottomTab(4),
@@ -410,7 +664,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         children: [
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(20, 52, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 52, 20, 22),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [Color(0xFF7F1D1D), Color(0xFFB91C1C)],
@@ -441,7 +695,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'ຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+                  'sites.google.com/view/ozcib-la',
                   style: TextStyle(color: Color(0xFFFEE2E2), fontSize: 12),
                 ),
               ],
@@ -454,7 +708,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 ListTile(
                   leading: const Icon(Icons.open_in_browser_rounded,
                       color: Color(0xFFB91C1C)),
-                  title: const Text('ເຂົ້າສູ່ເວັບໄຊ OZCIB.LA ໂດຍກົງ',
+                  title: const Text('ເປີດເວັບໄຊ OZCIB.LA ໂດຍກົງ',
                       style: TextStyle(fontWeight: FontWeight.bold)),
                   onTap: () {
                     Navigator.pop(context);
@@ -465,7 +719,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   child: Text(
-                    'ໝວດໝູ່ວິຊາການ',
+                    'ໂຄງສ້າງເນື້ອໃນຫຼັກ (4 ເສົາຫຼັກ)',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -473,25 +727,23 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                   ),
                 ),
-                ...kMainCategories.map(
-                  (cat) => ListTile(
-                    leading: Icon(cat.icon, color: const Color(0xFFB91C1C)),
-                    title: Text(cat.title, style: const TextStyle(fontSize: 14)),
+                ...kSitePillars.map(
+                  (pillar) => ListTile(
+                    leading: Icon(pillar.icon, color: const Color(0xFFB91C1C)),
+                    title: Text(pillar.title,
+                        style: const TextStyle(fontSize: 14)),
+                    trailing: Text(
+                      pillar.badgeText,
+                      style: const TextStyle(
+                          fontSize: 10,
+                          color: Color(0xFFB91C1C),
+                          fontWeight: FontWeight.bold),
+                    ),
                     onTap: () {
                       Navigator.pop(context);
-                      _openCategoryDetail(cat);
+                      _openPillarBottomSheet(pillar);
                     },
                   ),
-                ),
-                const Divider(),
-                ListTile(
-                  leading: const Icon(Icons.quiz_rounded,
-                      color: Color(0xFFB91C1C)),
-                  title: const Text('108 ຖາມ-ຕອບ (Q&A)'),
-                  onTap: () {
-                    Navigator.pop(context);
-                    setState(() => _selectedIndex = 3);
-                  },
                 ),
               ],
             ),
@@ -501,19 +753,27 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
+  // ==========================================================================
+  // 1. HOME DASHBOARD (ENGAGING EXECUTIVE & LEARNING PORTAL)
+  // ==========================================================================
   Widget _buildHomeDashboard() {
-    final filteredCategories = _searchQuery.isEmpty
-        ? kMainCategories
-        : kMainCategories
-            .where((c) =>
-                c.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-                c.subtitle.toLowerCase().contains(_searchQuery.toLowerCase()))
+    final filteredPillars = _searchQuery.isEmpty
+        ? kSitePillars
+        : kSitePillars
+            .where((p) =>
+                p.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                p.description
+                    .toLowerCase()
+                    .contains(_searchQuery.toLowerCase()))
             .toList();
+
+    final double progressPercent = _completedDays.length / kSevenDaysPlan.length;
 
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Top Red Gradient Header
           Container(
             width: double.infinity,
             decoration: const BoxDecoration(
@@ -534,7 +794,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
             child: SafeArea(
               bottom: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 22),
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 22),
                 child: Column(
                   children: [
                     Row(
@@ -546,38 +806,44 @@ class _MainShellScreenState extends State<MainShellScreen> {
                           onPressed: () =>
                               _scaffoldKey.currentState?.openDrawer(),
                         ),
-                        Row(
-                          children: [
-                            IconButton(
-                              tooltip: 'ຄົ້ນຫາ',
-                              icon: const Icon(Icons.search_rounded,
-                                  color: Colors.white, size: 24),
-                              onPressed: () =>
-                                  setState(() => _selectedIndex = 3),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.16),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: const Text(
+                            'OZCIB.LA OFFICIAL HUB',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.8,
                             ),
-                            IconButton(
-                              tooltip: 'ເປີດໃນ Browser ພາຍນອກ',
-                              icon: const Icon(Icons.open_in_new_rounded,
-                                  color: Colors.white, size: 22),
-                              onPressed: () => _openExternalUrl(kBaseSiteUrl),
-                            ),
-                          ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'ເປີດໃນ Browser ພາຍນອກ',
+                          icon: const Icon(Icons.open_in_new_rounded,
+                              color: Colors.white, size: 22),
+                          onPressed: () => _launchExternal(kHomeUrl),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     Row(
                       children: [
                         Container(
-                          width: 56,
-                          height: 56,
+                          width: 58,
+                          height: 58,
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(18),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.2),
-                                blurRadius: 10,
+                                color: Colors.black.withOpacity(0.22),
+                                blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),
                             ],
@@ -615,20 +881,22 @@ class _MainShellScreenState extends State<MainShellScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 16),
+
+                    // Direct Portal Launch Card
                     Material(
-                      color: Colors.white.withOpacity(0.14),
+                      color: Colors.white.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(18),
                       child: InkWell(
                         onTap: () => _openPortalWebView(),
                         borderRadius: BorderRadius.circular(18),
                         child: Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 18, vertical: 16),
+                              horizontal: 18, vertical: 14),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.28),
+                              color: Colors.white.withOpacity(0.3),
                               width: 1,
                             ),
                           ),
@@ -639,20 +907,20 @@ class _MainShellScreenState extends State<MainShellScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'OZCIB.LA PORTAL',
+                                      'OZCIB.LA GOOGLE SITE PORTAL',
                                       style: TextStyle(
                                         color: Color(0xFFFECACA),
-                                        fontSize: 11.5,
+                                        fontSize: 11,
                                         fontWeight: FontWeight.w700,
-                                        letterSpacing: 1.1,
+                                        letterSpacing: 1.0,
                                       ),
                                     ),
-                                    SizedBox(height: 4),
+                                    SizedBox(height: 3),
                                     Text(
-                                      'ເຂົ້າສູ່ເວັບໄຊໂດຍກົງ',
+                                      'ເຂົ້າສູ່ເວັບໄຊ OZCIB.LA ໂດຍກົງ',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 19,
+                                        fontSize: 18,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -662,13 +930,13 @@ class _MainShellScreenState extends State<MainShellScreen> {
                               Container(
                                 width: 42,
                                 height: 42,
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.22),
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
                                   shape: BoxShape.circle,
                                 ),
                                 child: const Icon(
                                   Icons.arrow_forward_rounded,
-                                  color: Colors.white,
+                                  color: Color(0xFFB91C1C),
                                   size: 22,
                                 ),
                               ),
@@ -677,36 +945,16 @@ class _MainShellScreenState extends State<MainShellScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 14),
+
+                    // Quick Impact Stats Strip (324 Q&A | 18 Countries | 12 Modules)
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                          width: 22,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          width: 6,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.45),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Container(
-                          width: 6,
-                          height: 5,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.45),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
+                        _buildStatChip('324 Q&A', 'ຄັງຖາມ-ຕອບ'),
+                        const SizedBox(width: 8),
+                        _buildStatChip('18+ ປະເທດ', 'ASEAN & ສາກົນ'),
+                        const SizedBox(width: 8),
+                        _buildStatChip('12 ໂມດູນ', 'ຫຼັກສູດວິຊາຊີບ'),
                       ],
                     ),
                   ],
@@ -714,11 +962,14 @@ class _MainShellScreenState extends State<MainShellScreen> {
               ),
             ),
           ),
+
+          // Body Content
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 92),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Search Bar
                 Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -735,13 +986,13 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   child: TextField(
                     onChanged: (val) => setState(() => _searchQuery = val),
                     decoration: InputDecoration(
-                      hintText: 'ຄົ້ນຫາຄວາມຮູ້ວິຊາການ...',
+                      hintText: 'ຄົ້ນຫາບົດຮຽນ, ນິຕິກຳ 224/ນຍ, 115/ທຫລ, ປະເທດ...',
                       hintStyle: const TextStyle(
                         color: Color(0xFF9CA3AF),
-                        fontSize: 14,
+                        fontSize: 13.5,
                       ),
                       prefixIcon: const Icon(Icons.search_rounded,
-                          color: Color(0xFF9CA3AF)),
+                          color: Color(0xFFB91C1C)),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.close_rounded, size: 18),
@@ -754,32 +1005,49 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
-                const Text(
-                  'ໝວດໝູ່ຫຼັກ',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF111827),
-                  ),
+
+                const SizedBox(height: 18),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'ໝວດໝູ່ຄວາມຮູ້ຫຼັກ (OZCIB.LA)',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF111827),
+                      ),
+                    ),
+                    Text(
+                      'ກົດເພື່ອເບິ່ງຫົວຂໍ້ຍ່ອຍ',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
+
+                // 3x2 Core Grid
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: filteredCategories.length,
+                  itemCount: filteredPillars.length,
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 10,
-                    childAspectRatio: 0.86,
+                    childAspectRatio: 0.82,
                   ),
                   itemBuilder: (context, index) {
-                    final cat = filteredCategories[index];
-                    return _buildCategoryCard(cat);
+                    return _buildPillarCard(filteredPillars[index]);
                   },
                 ),
+
                 const SizedBox(height: 16),
+
+                // 324 Q&A Banner (3 Sets x 108 Q&A)
                 Material(
                   color: const Color(0xFFB91C1C),
                   borderRadius: BorderRadius.circular(18),
@@ -790,12 +1058,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     borderRadius: BorderRadius.circular(18),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 18, vertical: 16),
+                          horizontal: 18, vertical: 15),
                       child: Row(
                         children: [
                           Container(
-                            width: 46,
-                            height: 46,
+                            width: 48,
+                            height: 48,
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(14),
@@ -812,16 +1080,16 @@ class _MainShellScreenState extends State<MainShellScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  '108 ຖາມ-ຕອບ (Q&A)',
+                                  'ຄັງຄວາມຮູ້ 324 ຖາມ-ຕອບ (3 x 108 Q&A)',
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 17,
+                                    fontSize: 15.5,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                SizedBox(height: 2),
+                                SizedBox(height: 3),
                                 Text(
-                                  'ລວມຄຳຖາມ-ຄຳຕອບວິຊາການ CIB ຄົບຖ້ວນ',
+                                  '108 Q&A ສປປ ລາວ • 108 Q&A ASEAN • 108 Q&A ສາກົນ',
                                   style: TextStyle(
                                     color: Color(0xFFFEE2E2),
                                     fontSize: 11.5,
@@ -837,44 +1105,141 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 22),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'ຂ່າວສານ & ອັບເດດ',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF111827),
+
+                const SizedBox(height: 20),
+
+                // Interactive 7 Days CIB Challenge Progress Card
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(color: const Color(0xFFFECACA)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.03),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
                       ),
-                    ),
-                    TextButton(
-                      onPressed: () => _openPortalWebView(),
-                      child: const Text(
-                        'ເບິ່ງທັງໝົດ',
-                        style: TextStyle(
-                          color: Color(0xFFB91C1C),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFEF2F2),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(Icons.local_fire_department_rounded,
+                                color: Color(0xFFB91C1C), size: 22),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  '7 Days Challenge: ເຂົ້າໃຈວຽກງານ CIB',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14.5,
+                                    color: Color(0xFF111827),
+                                  ),
+                                ),
+                                Text(
+                                  'ສຳເລັດແລ້ວ ${_completedDays.length}/7 ມື້ (${(progressPercent * 100).round()}%)',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Color(0xFFB91C1C),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () =>
+                                setState(() => _selectedIndex = 1),
+                            child: const Text(
+                              'ຮຽນຕໍ່',
+                              style: TextStyle(
+                                  color: Color(0xFFB91C1C),
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: progressPercent,
+                          minHeight: 8,
+                          backgroundColor: const Color(0xFFFEE2E2),
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                              Color(0xFFB91C1C)),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 6),
-                _buildNewsCard(
-                  title: 'ສູນລວມຄວາມຮູ້ວິຊາການດ້ານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ OZCIB.LA',
-                  subtitle:
-                      'ອັບເດດບົດຄວາມວິຊາການ, ນິຕິກຳ ແລະ ມາດຕະຖານສາກົນກ່ຽວກັບ Credit Reporting ຢ່າງຕໍ່ເນື່ອງ',
-                  tag: 'OZCIB PORTAL',
+
+                const SizedBox(height: 20),
+
+                // Quick Country Explorer (ASEAN & International)
+                const Text(
+                  'ສຳຫຼວດລະບົບ CIB ອາຊຽນ & ສາກົນ',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF111827),
+                  ),
                 ),
                 const SizedBox(height: 10),
-                _buildNewsCard(
-                  title: 'ລະບົບການປະເມີນຄະແນນສິນເຊື່ອ (Credit Scoring)',
-                  subtitle:
-                      'ສຶກສາຫຼັກການວິເຄາະພຶດຕິກຳການຊຳລະໜີ້ ແລະ ການຍົກລະດັບການເຂົ້າເຖິງແຫຼ່ງທຶນ',
-                  tag: 'ວິຊາການ',
+                SizedBox(
+                  height: 40,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      '🇱🇦 ສປປ ລາວ (LCIC)',
+                      '🇸🇬 ສິງກະໂປ',
+                      '🇲🇾 ມາເລເຊຍ',
+                      '🇹🇭 ໄທ',
+                      '🇻🇳 ຫວຽດນາມ',
+                      '🇮🇩 ອິນໂດເນເຊຍ',
+                      '🇺🇸 ອາເມລິກາ',
+                      '🇨🇳 ສປ ຈີນ',
+                      '🇰🇷 ສສ ເກົາຫຼີ',
+                      '🇯🇵 ຍີ່ປຸ່ນ',
+                      '🇪🇺 ສະຫະພາບເອີຣົບ',
+                    ]
+                        .map(
+                          (country) => Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ActionChip(
+                              backgroundColor: Colors.white,
+                              side: const BorderSide(color: Color(0xFFFECACA)),
+                              label: Text(
+                                country,
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: Color(0xFF1F2937),
+                                ),
+                              ),
+                              onPressed: () => _openPortalWebView(
+                                url: kHomeUrl,
+                                title: 'ລະບົບ CIB: $country',
+                              ),
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
                 ),
               ],
             ),
@@ -884,15 +1249,47 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
-  Widget _buildCategoryCard(KnowledgeCategory cat) {
+  Widget _buildStatChip(String value, String label) {
+    return Expanded(
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(0.18),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 1),
+            Text(
+              label,
+              style: const TextStyle(
+                color: Color(0xFFFEE2E2),
+                fontSize: 10,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPillarCard(KnowledgePillar pillar) {
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
-        onTap: () => _openCategoryDetail(cat),
+        onTap: () => _openPillarBottomSheet(pillar),
         borderRadius: BorderRadius.circular(16),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: const Color(0xFFF3F4F6), width: 1.2),
@@ -907,49 +1304,39 @@ class _MainShellScreenState extends State<MainShellScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFEF2F2),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(
-                      cat.icon,
-                      color: const Color(0xFFB91C1C),
-                      size: 28,
-                    ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFEF2F2),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  pillar.badgeText,
+                  style: const TextStyle(
+                    color: Color(0xFFB91C1C),
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
                   ),
-                  if (cat.hasLaoFlagBadge)
-                    Positioned(
-                      right: -4,
-                      bottom: -4,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 4, vertical: 1),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1E3A8A),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: Colors.white, width: 1.5),
-                        ),
-                        child: const Text(
-                          'LA',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
+                ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 6),
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFEF2F2),
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  pillar.icon,
+                  color: const Color(0xFFB91C1C),
+                  size: 25,
+                ),
+              ),
+              const SizedBox(height: 8),
               Text(
-                cat.title,
+                pillar.shortTitle,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -957,7 +1344,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
                   color: Color(0xFF1F2937),
-                  height: 1.25,
+                  height: 1.2,
                 ),
               ),
             ],
@@ -967,176 +1354,312 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
-  Widget _buildNewsCard({
-    required String title,
-    required String subtitle,
-    required String tag,
-  }) {
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: () => _openPortalWebView(),
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 64,
-                height: 64,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFEE2E2), Color(0xFFFECACA)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Icon(
-                  Icons.article_rounded,
-                  color: Color(0xFFB91C1C),
-                  size: 30,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFEF2F2),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: Text(
-                        tag,
-                        style: const TextStyle(
-                          color: Color(0xFFB91C1C),
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF111827),
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: Color(0xFF6B7280),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _openCategoryDetail(KnowledgeCategory cat) {
+  void _openPillarBottomSheet(KnowledgePillar pillar) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
-                  borderRadius: BorderRadius.circular(2),
+      builder: (_) => DraggableScrollableSheet(
+        initialChildSize: 0.65,
+        minChildSize: 0.45,
+        maxChildSize: 0.9,
+        expand: false,
+        builder: (context, scrollController) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 42,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFEF2F2),
-                    borderRadius: BorderRadius.circular(14),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFEF2F2),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(pillar.icon,
+                        color: const Color(0xFFB91C1C), size: 28),
                   ),
-                  child: Icon(
-                    cat.icon,
-                    color: const Color(0xFFB91C1C),
-                    size: 28,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    cat.title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF111827),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          pillar.title,
+                          style: const TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF111827),
+                          ),
+                        ),
+                        Text(
+                          '${pillar.subTopics.length} ຫົວຂໍ້ຍ່ອຍໃນ OZCIB.LA',
+                          style: const TextStyle(
+                              fontSize: 12, color: Color(0xFFB91C1C)),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              cat.subtitle,
-              style: const TextStyle(
-                fontSize: 14,
-                color: Color(0xFF4B5563),
-                height: 1.5,
+                ],
               ),
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFB91C1C),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+              const SizedBox(height: 8),
+              Text(
+                pillar.description,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF4B5563),
+                  height: 1.4,
+                ),
+              ),
+              const Divider(height: 22),
+              Expanded(
+                child: ListView.separated(
+                  controller: scrollController,
+                  itemCount: pillar.subTopics.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 8),
+                  itemBuilder: (context, idx) {
+                    final sub = pillar.subTopics[idx];
+                    return Material(
+                      color: const Color(0xFFF9FAFB),
+                      borderRadius: BorderRadius.circular(12),
+                      child: ListTile(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: const BorderSide(color: Color(0xFFE5E7EB)),
+                        ),
+                        title: Text(
+                          sub.title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13.5,
+                          ),
+                        ),
+                        subtitle: Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: Text(
+                            sub.subtitle,
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                        trailing: const Icon(Icons.arrow_forward_ios_rounded,
+                            size: 15, color: Color(0xFFB91C1C)),
+                        onTap: () {
+                          Navigator.pop(context);
+                          _openPortalWebView(url: sub.url, title: sub.title);
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFB91C1C),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.pop(context);
+                    _openPortalWebView(url: kHomeUrl, title: pillar.title);
+                  },
+                  icon: const Icon(Icons.open_in_browser_rounded),
+                  label: const Text(
+                    'ເປີດໜ້າເວັບ OZCIB.LA ທັນທີ',
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                 ),
-                onPressed: () {
-                  Navigator.pop(context);
-                  _openPortalWebView(url: cat.url, title: cat.title);
-                },
-                icon: const Icon(Icons.open_in_browser_rounded),
-                label: const Text(
-                  'ເປີດອ່ານເນື້ອໃນໃນເວັບໄຊ OZCIB.LA',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
-                ),
               ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ==========================================================================
+  // 2. CURRICULUM (7 DAYS + 12 MODULES + GLOSSARY)
+  // ==========================================================================
+  Widget _buildCurriculumAndGlossaryPage() {
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: const Color(0xFFB91C1C),
+          foregroundColor: Colors.white,
+          title: const Text('ຫຼັກສູດ CIB & Glossary',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
+          bottom: const TabBar(
+            indicatorColor: Colors.white,
+            labelColor: Colors.white,
+            unselectedLabelColor: Color(0xFFFECACA),
+            tabs: [
+              Tab(text: '7 Days CIB'),
+              Tab(text: '12 ໂມດູນ Pro'),
+              Tab(text: 'Glossary'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            // Tab 1: 7 Days Interactive Checklist
+            ListView.builder(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
+              itemCount: kSevenDaysPlan.length,
+              itemBuilder: (context, index) {
+                final isDone = _completedDays.contains(index);
+                return Card(
+                  color: Colors.white,
+                  margin: const EdgeInsets.only(bottom: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    side: BorderSide(
+                      color: isDone
+                          ? const Color(0xFFB91C1C)
+                          : const Color(0xFFE5E7EB),
+                    ),
+                  ),
+                  child: CheckboxListTile(
+                    activeColor: const Color(0xFFB91C1C),
+                    value: isDone,
+                    onChanged: (val) {
+                      setState(() {
+                        if (val == true) {
+                          _completedDays.add(index);
+                        } else {
+                          _completedDays.remove(index);
+                        }
+                      });
+                    },
+                    title: Text(
+                      kSevenDaysPlan[index],
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.bold,
+                        decoration:
+                            isDone ? TextDecoration.lineThrough : null,
+                        color: isDone
+                            ? const Color(0xFF6B7280)
+                            : const Color(0xFF111827),
+                      ),
+                    ),
+                    secondary: IconButton(
+                      tooltip: 'ເປີດບົດຮຽນໃນເວັບໄຊ',
+                      icon: const Icon(Icons.open_in_new_rounded,
+                          color: Color(0xFFB91C1C)),
+                      onPressed: () => _openPortalWebView(
+                          title: '7 Days ເຂົ້າໃຈວຽກງານ CIB'),
+                    ),
+                  ),
+                );
+              },
+            ),
+
+            // Tab 2: 12 Modules Professional Certification
+            ListView.separated(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
+              itemCount: kSitePillars[4].subTopics.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 8),
+              itemBuilder: (context, index) {
+                final mod = kSitePillars[4].subTopics[index];
+                return Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  child: ListTile(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: const BorderSide(color: Color(0xFFE5E7EB)),
+                    ),
+                    leading: CircleAvatar(
+                      backgroundColor: const Color(0xFFFEF2F2),
+                      child: Text(
+                        '${index + 1}',
+                        style: const TextStyle(
+                          color: Color(0xFFB91C1C),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    title: Text(mod.title,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 13.5)),
+                    subtitle: Text(mod.subtitle,
+                        style: const TextStyle(fontSize: 12)),
+                    trailing: const Icon(Icons.arrow_forward_ios_rounded,
+                        size: 15, color: Color(0xFFB91C1C)),
+                    onTap: () => _openPortalWebView(title: mod.title),
+                  ),
+                );
+              },
+            ),
+
+            // Tab 3: CIB Glossary
+            ListView.separated(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
+              itemCount: kGlossaryItems.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                final g = kGlossaryItems[index];
+                return Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: const Color(0xFFE5E7EB)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        g.term,
+                        style: const TextStyle(
+                          color: Color(0xFFB91C1C),
+                          fontWeight: FontWeight.w800,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        g.laoTitle,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Color(0xFF111827),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        g.definition,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF4B5563),
+                          height: 1.45,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -1144,149 +1667,115 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
-  Widget _buildCategoriesPage() {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFB91C1C),
-        foregroundColor: Colors.white,
-        title: const Text('ໝວດໝູ່ຄວາມຮູ້ທັງໝົດ',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
-      ),
-      body: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
-        itemCount: kMainCategories.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
-        itemBuilder: (context, index) {
-          final cat = kMainCategories[index];
-          return Material(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            child: ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-                side: const BorderSide(color: Color(0xFFE5E7EB)),
-              ),
-              leading: Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFEF2F2),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(cat.icon, color: const Color(0xFFB91C1C)),
-              ),
-              title: Text(cat.title,
-                  style: const TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child:
-                    Text(cat.subtitle, style: const TextStyle(fontSize: 12)),
-              ),
-              trailing: const Icon(Icons.arrow_forward_ios_rounded,
-                  size: 16, color: Color(0xFFB91C1C)),
-              onTap: () => _openPortalWebView(url: cat.url, title: cat.title),
-            ),
-          );
-        },
+  // ==========================================================================
+  // 3. 324 Q&A HUB (LAO, ASEAN, GLOBAL)
+  // ==========================================================================
+  Widget _buildQaHubPage() {
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: const Color(0xFFB91C1C),
+          foregroundColor: Colors.white,
+          title: const Text('ຄັງ 324 ຖາມ-ຕອບ (3 x 108 Q&A)',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          bottom: const TabBar(
+            indicatorColor: Colors.white,
+            labelColor: Colors.white,
+            unselectedLabelColor: Color(0xFFFECACA),
+            tabs: [
+              Tab(text: '108 Q&A ລາວ'),
+              Tab(text: '108 Q&A ASEAN'),
+              Tab(text: '108 Q&A ສາກົນ'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [
+            _buildQaListForGroup('Lao', '108 Q&A ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ລາວ'),
+            _buildQaListForGroup('ASEAN', '108 Q&A CIB\'s ASEAN'),
+            _buildQaListForGroup('Global', '108 Q&A CIB ສາກົນ'),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildQaPage() {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: const Color(0xFFB91C1C),
-        foregroundColor: Colors.white,
-        title: const Text('108 ຖາມ-ຕອບ (Q&A)',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
-        actions: [
-          TextButton.icon(
-            onPressed: () => _openPortalWebView(
-                url: kBaseSiteUrl, title: '108 ຖາມ-ຕອບ ສະບັບເຕັມ'),
-            icon: const Icon(Icons.open_in_new_rounded,
-                color: Colors.white, size: 18),
-            label:
-                const Text('ສະບັບເຕັມ', style: TextStyle(color: Colors.white)),
-          ),
-        ],
-      ),
-      body: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
-        itemCount: kSampleQaItems.length + 1,
-        itemBuilder: (context, index) {
-          if (index == kSampleQaItems.length) {
-            return Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFB91C1C),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
-                ),
-                onPressed: () => _openPortalWebView(
-                    url: kBaseSiteUrl, title: '108 ຖາມ-ຕອບ ໃນເວັບໄຊ'),
-                icon: const Icon(Icons.menu_book_rounded),
-                label: const Text('ອ່ານ 108 ຖາມ-ຕອບ ທັງໝົດໃນ OZCIB.LA'),
+  Widget _buildQaListForGroup(String group, String fullTitle) {
+    final items = kAllQaItems.where((q) => q.group == group).toList();
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
+      itemCount: items.length + 1,
+      itemBuilder: (context, index) {
+        if (index == items.length) {
+          return Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFB91C1C),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
               ),
-            );
-          }
-          final item = kSampleQaItems[index];
-          return Card(
-            color: Colors.white,
-            margin: const EdgeInsets.only(bottom: 10),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-              side: const BorderSide(color: Color(0xFFE5E7EB)),
+              onPressed: () =>
+                  _openPortalWebView(url: kHomeUrl, title: fullTitle),
+              icon: const Icon(Icons.menu_book_rounded),
+              label: Text('ອ່ານ $fullTitle ທັງໝົດໃນເວັບໄຊ'),
             ),
-            child: ExpansionTile(
-              iconColor: const Color(0xFFB91C1C),
-              title: Text(
-                item.question,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                  color: Color(0xFF111827),
-                ),
+          );
+        }
+        final item = items[index];
+        return Card(
+          color: Colors.white,
+          margin: const EdgeInsets.only(bottom: 10),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: Color(0xFFE5E7EB)),
+          ),
+          child: ExpansionTile(
+            initiallyExpanded: index == 0,
+            iconColor: const Color(0xFFB91C1C),
+            title: Text(
+              item.question,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+                color: Color(0xFF111827),
               ),
-              subtitle: Text(
-                item.category,
-                style:
-                    const TextStyle(fontSize: 11, color: Color(0xFFB91C1C)),
-              ),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                  child: Text(
-                    item.answer,
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      color: Color(0xFF374151),
-                      height: 1.5,
-                    ),
+            ),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Text(
+                  item.answer,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    color: Color(0xFF374151),
+                    height: 1.5,
                   ),
                 ),
-              ],
-            ),
-          );
-        },
-      ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
+  // ==========================================================================
+  // 4. CONTACT & SOCIAL CHANNELS FROM OZCIB.LA
+  // ==========================================================================
   Widget _buildContactPage() {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFFB91C1C),
         foregroundColor: Colors.white,
-        title: const Text('ຂໍ້ມູນການຕິດຕໍ່ & Portal',
+        title: const Text('ຕິດຕໍ່ & ຊ່ອງທາງ OZCIB.LA',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17)),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 90),
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 90),
         children: [
           Container(
             padding: const EdgeInsets.all(20),
@@ -1308,33 +1797,60 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'OZCIB Knowledge Hub',
+                  'ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ OZCIB.LA',
                   style: TextStyle(
-                    fontSize: 19,
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF111827),
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'ຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+                  'ແຫຼ່ງຄວາມຮູ້ວິຊາການດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ສປປ ລາວ, ອາຊຽນ ແລະ ສາກົນ',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF6B7280), fontSize: 13),
+                  style: TextStyle(color: Color(0xFF6B7280), fontSize: 12.5),
                 ),
                 const SizedBox(height: 18),
                 ListTile(
                   leading: const Icon(Icons.language_rounded,
                       color: Color(0xFFB91C1C)),
-                  title: const Text('ເວັບໄຊທາງການ (Google Site)'),
-                  subtitle: const Text(kBaseSiteUrl),
+                  title: const Text('ເວັບໄຊທາງການ OZCIB.LA'),
+                  subtitle: const Text(kHomeUrl),
                   onTap: () => _openPortalWebView(),
                 ),
                 const Divider(),
                 ListTile(
-                  leading: const Icon(Icons.open_in_new_rounded,
+                  leading:
+                      const Icon(Icons.phone_rounded, color: Color(0xFFB91C1C)),
+                  title: const Text('ໂທລະສັບຕິດຕໍ່'),
+                  subtitle: const Text('+856 20 2224 2930  |  +856 20 5554 2930'),
+                  onTap: () => _launchExternal('tel:+8562022242930'),
+                ),
+                const Divider(),
+                ListTile(
+                  leading:
+                      const Icon(Icons.email_rounded, color: Color(0xFFB91C1C)),
+                  title: const Text('ອີເມວ (E-mail)'),
+                  subtitle: const Text('omdala@gmail.com'),
+                  onTap: () => _launchExternal('mailto:omdala@gmail.com'),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.play_circle_fill_rounded,
                       color: Color(0xFFB91C1C)),
-                  title: const Text('ເປີດຜ່ານ Chrome / Browser ພາຍນອກ'),
-                  onTap: () => _openExternalUrl(kBaseSiteUrl),
+                  title: const Text('YouTube Channel: @omdalazone'),
+                  subtitle: const Text('ວິດີໂອຄວາມຮູ້ການເງິນ-ການທະນາຄານ & CIB'),
+                  onTap: () =>
+                      _launchExternal('https://www.youtube.com/@omdalazone'),
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.facebook_rounded,
+                      color: Color(0xFFB91C1C)),
+                  title: const Text('Facebook: OMDALAZONE'),
+                  subtitle: const Text('facebook.com/omdalazone'),
+                  onTap: () =>
+                      _launchExternal('https://www.facebook.com/omdalazone'),
                 ),
               ],
             ),
@@ -1344,6 +1860,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 }
+
+// ============================================================================
+// PORTAL IN-APP WEBVIEW
+// ============================================================================
 
 class PortalWebViewPage extends StatefulWidget {
   final String initialUrl;
@@ -1451,6 +1971,11 @@ class _PortalWebViewPageState extends State<PortalWebViewPage> {
             ],
           ),
           actions: [
+            IconButton(
+              tooltip: 'ໜ້າຫຼັກ OZCIB.LA',
+              icon: const Icon(Icons.home_rounded),
+              onPressed: () => _controller.loadRequest(Uri.parse(kHomeUrl)),
+            ),
             IconButton(
               tooltip: 'ໂຫຼດໃໝ່',
               icon: const Icon(Icons.refresh_rounded),
