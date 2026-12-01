@@ -13,11 +13,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 17
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
-          java-version: '17'
+          java-version: '21'
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -25,26 +25,39 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Initialize Android Platform Files
+      - name: Initialize & Configure Android Platform
         run: |
           flutter create --platforms=android --org=la.ozcib --project-name=ozcib_knowledge_hub .
           rm -rf test
           python3 -c '
-          path = "android/app/src/main/AndroidManifest.xml"
-          with open(path, "r") as f:
-              content = f.read()
-          content = content.replace("android:label=\"ozcib_knowledge_hub\"", "android:label=\"OZCIB Knowledge Hub\"")
-          if "android.permission.INTERNET" not in content:
-              content = content.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application", 1)
-          with open(path, "w") as f:
-              f.write(content)
+          import os, re
+
+          # 1. ອັບເດດ AndroidManifest.xml
+          manifest = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest, "r") as f:
+              c = f.read()
+          c = c.replace("android:label=\"ozcib_knowledge_hub\"", "android:label=\"OZCIB Knowledge Hub\"")
+          if "android.permission.INTERNET" not in c:
+              c = c.replace("<application", "<uses-permission android:name=\"android.permission.INTERNET\"/>\n    <application", 1)
+          with open(manifest, "w") as f:
+              f.write(c)
+
+          # 2. ປັບ minSdk ເປັນ 23 ໃນ build.gradle.kts ຫຼື build.gradle
+          for gradle_file in ["android/app/build.gradle.kts", "android/app/build.gradle"]:
+              if os.path.exists(gradle_file):
+                  with open(gradle_file, "r") as f:
+                      g = f.read()
+                  g = re.sub(r"minSdk\s*=\s*flutter\.minSdkVersion", "minSdk = 23", g)
+                  g = re.sub(r"minSdkVersion\s+flutter\.minSdkVersion", "minSdkVersion 23", g)
+                  with open(gradle_file, "w") as f:
+                      f.write(g)
           '
 
       - name: Get Flutter Dependencies
         run: flutter pub get
 
       - name: Build Release APK
-        run: flutter build apk --release
+        run: flutter build apk --release --verbose
 
       - name: Upload OZCIB Knowledge Hub APK
         uses: actions/upload-artifact@v4
