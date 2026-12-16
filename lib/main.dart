@@ -20,7 +20,7 @@ class OzcibApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'OZCIB Knowledge Hub',
+      title: 'OZCIB Knowledge Hub & OZ Ecosystem',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -119,13 +119,13 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 8),
             const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 32),
+              padding: EdgeInsets.symmetric(horizontal: 28),
               child: Text(
-                'ສູນລວມຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ\nສປປ ລາວ • ອາຊຽນ • ສາກົນ',
+                'ສູນລວມຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ\n& ເຄືອຂ່າຍ 10 ເວັບໄຊວິຊາການ OZ Ecosystem',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Color(0xFFFEE2E2),
-                  fontSize: 13.5,
+                  fontSize: 13,
                   height: 1.45,
                 ),
               ),
@@ -147,10 +147,116 @@ class _SplashScreenState extends State<SplashScreen> {
 }
 
 // ============================================================================
-// DATA MODELS BASED ON OZCIB.LA GOOGLE SITE ARCHITECTURE
+// DATA MODELS: OZCIB.LA + 10 OZ ECOSYSTEM PORTALS
 // ============================================================================
 
 const String kHomeUrl = 'https://sites.google.com/view/ozcib-la/home';
+
+class OzEcosystemSite {
+  final String code;
+  final String domainLabel;
+  final String title;
+  final String url;
+  final IconData icon;
+  final Color accentColor;
+  final bool isPrimary;
+
+  const OzEcosystemSite({
+    required this.code,
+    required this.domainLabel,
+    required this.title,
+    required this.url,
+    required this.icon,
+    required this.accentColor,
+    this.isPrimary = false,
+  });
+}
+
+const List<OzEcosystemSite> kOzEcosystemSites = [
+  OzEcosystemSite(
+    code: 'OZCIB.LA',
+    domainLabel: 'ozcib-la',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+    url: 'https://sites.google.com/view/ozcib-la/home',
+    icon: Icons.storage_rounded,
+    accentColor: Color(0xFFB91C1C),
+    isPrimary: true,
+  ),
+  OzEcosystemSite(
+    code: 'OZBANK.LA',
+    domainLabel: 'ozbank',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານການເງິນ-ເງິນຕາ ແລະ ທະນາຄານ',
+    url: 'https://sites.google.com/view/ozbank/home',
+    icon: Icons.account_balance_rounded,
+    accentColor: Color(0xFF1D4ED8),
+  ),
+  OzEcosystemSite(
+    code: 'OZPAY.LA',
+    domainLabel: 'ozpay-la',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານລະບົບການຊຳລະ',
+    url: 'https://sites.google.com/view/ozpay-la/home',
+    icon: Icons.qr_code_scanner_rounded,
+    accentColor: Color(0xFF0369A1),
+  ),
+  OzEcosystemSite(
+    code: 'OZDX.LA',
+    domainLabel: 'ozdx-la',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານການຫັນເປັນດິຈິຕອນ',
+    url: 'https://sites.google.com/view/ozdx-la/home',
+    icon: Icons.rocket_launch_rounded,
+    accentColor: Color(0xFF0F766E),
+  ),
+  OzEcosystemSite(
+    code: 'OZREG.LA',
+    domainLabel: 'ozreg-la',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານນິຕິກຳ',
+    url: 'https://sites.google.com/view/ozreg-la/home',
+    icon: Icons.gavel_rounded,
+    accentColor: Color(0xFF4338CA),
+  ),
+  OzEcosystemSite(
+    code: 'OZDI.LA',
+    domainLabel: 'ozdi-la',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານປະກັນໄພເງິນຝາກ',
+    url: 'https://sites.google.com/view/ozdi-la/home',
+    icon: Icons.verified_user_rounded,
+    accentColor: Color(0xFF15803D),
+  ),
+  OzEcosystemSite(
+    code: 'OZFINMARKET.LA',
+    domainLabel: 'ozfinmarket-la',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານວຽກງານຕະຫຼາດການເງິນ',
+    url: 'https://sites.google.com/view/ozfinmarket-la/home',
+    icon: Icons.candlestick_chart_rounded,
+    accentColor: Color(0xFFB45309),
+  ),
+  OzEcosystemSite(
+    code: 'OZDPI.LA',
+    domainLabel: 'ozdpi-la',
+    title:
+        'ຄວາມຮູ້ວິຊາການ ດ້ານໂຄງລ່າງພື້ນຖານສາທາລະນະດິຈິຕອນ ຮາກຖານສຳຄັນຂອງລັດຖະບານດິຈິຕອນ, ເສດຖະກິດດິຈິຕອນ ແລະ ສັງຄົມດິຈິຕອນ',
+    url: 'https://sites.google.com/view/ozdpi-la/home',
+    icon: Icons.hub_rounded,
+    accentColor: Color(0xFF6D28D9),
+  ),
+  OzEcosystemSite(
+    code: 'OZCYBER.LA',
+    domainLabel: 'ozcyber-la',
+    title: 'ຄວາມຮູ້ວິຊາການ ດ້ານຄວາມປອດໄພທາງໄຊເບີວຽກງານການເງິນ-ເງິນຕາ',
+    url: 'https://sites.google.com/view/ozcyber-la/home',
+    icon: Icons.security_rounded,
+    accentColor: Color(0xFFBE123C),
+  ),
+  OzEcosystemSite(
+    code: 'OZAML.LA',
+    domainLabel: 'ozaml-la',
+    title:
+        'ຄວາມຮູ້ວິຊາການ ດ້ານຂໍ້ມູນຕ້ານການຟອກເງິນ ແລະ ສະໜອງທຶນໃຫ້ແກ່ການກໍ່ການຮ້າຍ',
+    url: 'https://sites.google.com/view/ozaml-la/home',
+    icon: Icons.policy_rounded,
+    accentColor: Color(0xFF334155),
+  ),
+];
 
 class SubTopic {
   final String title;
@@ -187,7 +293,7 @@ class KnowledgePillar {
 }
 
 class QaItem {
-  final String group; // 'Lao', 'ASEAN', 'Global'
+  final String group;
   final String category;
   final String question;
   final String answer;
@@ -261,11 +367,13 @@ const List<KnowledgePillar> kSitePillars = [
       SubTopic(
         title: 'ດຳລັດ 224/ນຍ',
         subtitle: 'ດຳລັດວ່າດ້ວຍວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ແຫ່ງ ສປປ ລາວ',
+        url: 'https://sites.google.com/view/ozreg-la/home',
         tag: 'ນິຕິກຳຫຼັກ',
       ),
       SubTopic(
         title: 'ຂໍ້ຕົກລົງ 115/ທຫລ',
         subtitle: 'ຂໍ້ຕົກລົງວ່າດ້ວຍການຄຸ້ມຄອງ ແລະ ການເຄື່ອນໄຫວວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+        url: 'https://sites.google.com/view/ozreg-la/home',
         tag: 'ທຫລ',
       ),
       SubTopic(
@@ -364,7 +472,7 @@ const List<KnowledgePillar> kSitePillars = [
       SubTopic(title: '6. ລະບົບຄະແນນສິນເຊື່ອ (Credit Scoring)', subtitle: 'ແບບຈຳລອງຄະແນນສິນເຊື່ອ ແລະ ການປະເມີນຄວາມສ່ຽງ'),
       SubTopic(title: '7. ຄວາມສ່ຽງຂໍ້ມູນສິນເຊື່ອ', subtitle: 'Operational, Reputational & Compliance Risk'),
       SubTopic(title: '8. CIB Governance', subtitle: 'ການກຳກັບດູແລກິດຈະການທີ່ດີຂອງອົງກອນ CIB'),
-      SubTopic(title: '9. ຄວາມປອດໄພຂໍ້ມູນສິນເຊື່ອ', subtitle: 'Cybersecurity, Encryption & Data Protection'),
+      SubTopic(title: '9. ຄວາມປອດໄພຂໍ້ມູນສິນເຊື່ອ', subtitle: 'Cybersecurity, Encryption & Data Protection', url: 'https://sites.google.com/view/ozcyber-la/home'),
       SubTopic(title: '10. ສິດຂອງເຈົ້າຂອງຂໍ້ມູນສິນເຊື່ອ', subtitle: 'ການກວດສອບປະຫວັດ ແລະ ການຮ້ອງຂໍແກ້ໄຂຂໍ້ມູນ'),
       SubTopic(title: '11. ການກວດກາ ແລະ ກຳກັບດູແລ', subtitle: 'ບົດບາດການກວດກາຂອງທະນາຄານກາງ'),
       SubTopic(title: '12. Credit Intelligence', subtitle: 'ການນຳໃຊ້ Big Data & AI ວິເຄາະຂໍ້ມູນສິນເຊື່ອ'),
@@ -382,17 +490,20 @@ const List<KnowledgePillar> kSitePillars = [
       SubTopic(
         title: 'ດຳລັດ 224/ນຍ',
         subtitle: 'ນິຕິກຳລະດັບລັດຖະບານວ່າດ້ວຍວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ',
+        url: 'https://sites.google.com/view/ozreg-la/home',
         tag: 'ສປປ ລາວ',
       ),
       SubTopic(
         title: 'ຂໍ້ຕົກລົງ 115/ທຫລ',
         subtitle: 'ລະບຽບການຄຸ້ມຄອງ ແລະ ການເຄື່ອນໄຫວຂອງ ທະນາຄານແຫ່ງ ສປປ ລາວ',
+        url: 'https://sites.google.com/view/ozreg-la/home',
         tag: 'ທຫລ',
       ),
       SubTopic(
-        title: 'ຫຼັກການສາກົນ (General Principles)',
-        subtitle: '5 ຫຼັກການສາກົນຂອງທະນາຄານໂລກ (World Bank) ສຳລັບ Credit Reporting',
-        tag: 'WORLD BANK',
+        title: 'ເວັບໄຊນິຕິກຳ OZREG.LA',
+        subtitle: 'ຄັງຂໍ້ມູນນິຕິກຳການເງິນ-ການທະນາຄານ ແລະ ວິທະຍາສາດ-ເຕັກໂນໂລຊີ',
+        url: 'https://sites.google.com/view/ozreg-la/home',
+        tag: 'OZREG.LA',
       ),
     ],
   ),
@@ -409,7 +520,6 @@ const List<String> kSevenDaysPlan = [
 ];
 
 const List<QaItem> kAllQaItems = [
-  // Lao PDR Q&A
   QaItem(
     group: 'Lao',
     category: '108 Q&A ຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ລາວ',
@@ -431,7 +541,6 @@ const List<QaItem> kAllQaItems = [
     answer:
         'ໄດ້. ຕາມລະບຽບການ, ບຸກຄົນ ຫຼື ນິຕິບຸກຄົນ ມີສິດຮ້ອງຂໍກວດສອບບົດລາຍງານສິນເຊື່ອຂອງຕົນເອງ ແລະ ມີສິດຮ້ອງຂໍໃຫ້ແກ້ໄຂ ຫາກພົບວ່າຂໍ້ມູນບໍ່ຖືກຕ້ອງຕາມຄວາມເປັນຈິງ.',
   ),
-  // ASEAN Q&A
   QaItem(
     group: 'ASEAN',
     category: '108 Q&A CIB\'s ASEAN',
@@ -446,7 +555,6 @@ const List<QaItem> kAllQaItems = [
     answer:
         'ເພື່ອສົ່ງເສີມການຮ່ວມມື, ການແລກປ່ຽນບົດຮຽນທາງດ້ານເຕັກນິກ ແລະ ການສ້າງມາດຕະຖານຂໍ້ມູນສິນເຊື່ອໃຫ້ສອດຄ່ອງກັນໃນພາກພື້ນອາຊຽນ ຮອງຮັບການເຊື່ອມໂຍງການຄ້າ ແລະ ການເງິນຂ້າມແດນ.',
   ),
-  // Global Q&A
   QaItem(
     group: 'Global',
     category: '108 Q&A CIB ສາກົນ',
@@ -477,22 +585,22 @@ const List<GlossaryItem> kGlossaryItems = [
         'ການນຳໃຊ້ແບບຈຳລອງທາງສະຖິຕິ ແລະ AI ຄຳນວນຄະແນນຄວາມໜ້າເຊື່ອຖືໃນການຊຳລະໜີ້ຂອງລູກຄ້າ.',
   ),
   GlossaryItem(
+    term: 'DPI (Digital Public Infrastructure)',
+    laoTitle: 'ໂຄງລ່າງພື້ນຖານສາທາລະນະດິຈິຕອນ',
+    definition:
+        'ລະບົບພື້ນຖານຫຼັກຂອງຊາດ ເຊັ່ນ: Digital ID, ລະບົບການຊຳລະດິຈິຕອນ ແລະ ການແລກປ່ຽນຂໍ້ມູນ.',
+  ),
+  GlossaryItem(
+    term: 'AML / CFT',
+    laoTitle: 'ການຕ້ານການຟອກເງິນ ແລະ ການສະໜອງທຶນໃຫ້ແກ່ການກໍ່ການຮ້າຍ',
+    definition:
+        'ມາດຕະການ ແລະ ກົນໄກທາງກົດໝາຍເພື່ອປ້ອງກັນການນຳໃຊ້ລະບົບການເງິນເຂົ້າໃນການຟອກເງິນ.',
+  ),
+  GlossaryItem(
     term: 'NPL (Non-Performing Loan)',
     laoTitle: 'ໜີ້ທວງຍາກ / ໜີ້ບໍ່ເກີດດອກອອກຜົນ',
     definition:
         'ສິນເຊື່ອທີ່ຜູ້ກູ້ຢືມຄ້າງຊຳລະເງິນຕົ້ນ ຫຼື ດອກເບ້ຍເກີນກຳນົດເວລາຕາມລະບຽບການ (ໂດຍທົ່ວໄປເກີນ 90 ວັນ).',
-  ),
-  GlossaryItem(
-    term: 'Data Subject',
-    laoTitle: 'ເຈົ້າຂອງຂໍ້ມູນສິນເຊື່ອ',
-    definition:
-        'ບຸກຄົນ ຫຼື ນິຕິບຸກຄົນ ທີ່ມີຂໍ້ມູນປະຫວັດສິນເຊື່ອຖືກບັນທຶກໄວ້ໃນຖານຂໍ້ມູນຂອງ CIB.',
-  ),
-  GlossaryItem(
-    term: 'Credit Intelligence',
-    laoTitle: 'ຄວາມສະຫຼາດທາງດ້ານຂໍ້ມູນສິນເຊື່ອ',
-    definition:
-        'ການວິເຄາະຂໍ້ມູນຂັ້ນສູງເພື່ອຄາດຄະເນແນວໂນ້ມຄວາມສ່ຽງ ແລະ ໂອກາດທາງການເງິນ.',
   ),
 ];
 
@@ -508,10 +616,10 @@ class MainShellScreen extends StatefulWidget {
 }
 
 class _MainShellScreenState extends State<MainShellScreen> {
-  // 0: WebView, 1: ຫຼັກສູດ/ໝວດໝູ່, 2: ໜ້າຫຼັກ, 3: 324 Q&A, 4: ຕິດຕໍ່
+  // 0: 10 ເວັບໄຊ OZ Ecosystem, 1: ຫຼັກສູດ CIB, 2: ໜ້າຫຼັກ, 3: 324 Q&A, 4: ຕິດຕໍ່
   int _selectedIndex = 2;
   String _searchQuery = '';
-  final Set<int> _completedDays = {0}; // Day 1 checked by default to inspire user
+  final Set<int> _completedDays = {0};
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   void _openPortalWebView({
@@ -532,25 +640,15 @@ class _MainShellScreenState extends State<MainShellScreen> {
     }
   }
 
-  void _onSelectBottomTab(int index) {
-    if (index == 0) {
-      _openPortalWebView(url: kHomeUrl, title: 'OZCIB.LA Portal');
-      return;
-    }
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
       drawer: _buildAppDrawer(),
       body: IndexedStack(
-        index: _selectedIndex == 0 ? 2 : _selectedIndex,
+        index: _selectedIndex,
         children: [
-          const SizedBox.shrink(),
+          _buildEcosystemHubPage(),
           _buildCurriculumAndGlossaryPage(),
           _buildHomeDashboard(),
           _buildQaHubPage(),
@@ -596,29 +694,29 @@ class _MainShellScreenState extends State<MainShellScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             _buildNavItem(
-              icon: Icons.language_rounded,
-              label: 'ເວັບໄຊ',
-              isActive: false,
-              onTap: () => _onSelectBottomTab(0),
+              icon: Icons.apps_rounded,
+              label: '10 ເວັບໄຊ',
+              isActive: _selectedIndex == 0,
+              onTap: () => setState(() => _selectedIndex = 0),
             ),
             _buildNavItem(
               icon: Icons.school_rounded,
               label: 'ຫຼັກສູດ',
               isActive: _selectedIndex == 1,
-              onTap: () => _onSelectBottomTab(1),
+              onTap: () => setState(() => _selectedIndex = 1),
             ),
             const SizedBox(width: 56),
             _buildNavItem(
               icon: Icons.quiz_rounded,
               label: '324 Q&A',
               isActive: _selectedIndex == 3,
-              onTap: () => _onSelectBottomTab(3),
+              onTap: () => setState(() => _selectedIndex = 3),
             ),
             _buildNavItem(
               icon: Icons.contact_phone_rounded,
               label: 'ຕິດຕໍ່',
               isActive: _selectedIndex == 4,
-              onTap: () => _onSelectBottomTab(4),
+              onTap: () => setState(() => _selectedIndex = 4),
             ),
           ],
         ),
@@ -657,6 +755,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
     );
   }
 
+  // ==========================================================================
+  // NAVIGATION DRAWER (WITH ALL 10 OZ ECOSYSTEM SITES)
+  // ==========================================================================
   Widget _buildAppDrawer() {
     return Drawer(
       backgroundColor: Colors.white,
@@ -664,7 +765,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         children: [
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(20, 52, 20, 22),
+            padding: const EdgeInsets.fromLTRB(20, 50, 20, 20),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [Color(0xFF7F1D1D), Color(0xFFB91C1C)],
@@ -682,20 +783,20 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Icon(Icons.shield_rounded,
-                      color: Color(0xFFB91C1C), size: 32),
+                      color: Color(0xFFB91C1C), size: 30),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
                 const Text(
-                  'OZCIB KNOWLEDGE HUB',
+                  'THE OZ ECOSYSTEM PORTALS',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 18,
+                    fontSize: 17,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 3),
                 const Text(
-                  'sites.google.com/view/ozcib-la',
+                  'ເຊື່ອມຕໍ່ 10 ເວັບໄຊຄວາມຮູ້ວິຊາການຄົບວົງຈອນ',
                   style: TextStyle(color: Color(0xFFFEE2E2), fontSize: 12),
                 ),
               ],
@@ -705,43 +806,37 @@ class _MainShellScreenState extends State<MainShellScreen> {
             child: ListView(
               padding: const EdgeInsets.symmetric(vertical: 8),
               children: [
-                ListTile(
-                  leading: const Icon(Icons.open_in_browser_rounded,
-                      color: Color(0xFFB91C1C)),
-                  title: const Text('ເປີດເວັບໄຊ OZCIB.LA ໂດຍກົງ',
-                      style: TextStyle(fontWeight: FontWeight.bold)),
-                  onTap: () {
-                    Navigator.pop(context);
-                    _openPortalWebView();
-                  },
-                ),
-                const Divider(),
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   child: Text(
-                    'ໂຄງສ້າງເນື້ອໃນຫຼັກ (4 ເສົາຫຼັກ)',
+                    '10 ເວັບໄຊວິຊາການ OZ ECOSYSTEM',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 11.5,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF6B7280),
+                      color: Color(0xFFB91C1C),
                     ),
                   ),
                 ),
-                ...kSitePillars.map(
-                  (pillar) => ListTile(
-                    leading: Icon(pillar.icon, color: const Color(0xFFB91C1C)),
-                    title: Text(pillar.title,
-                        style: const TextStyle(fontSize: 14)),
-                    trailing: Text(
-                      pillar.badgeText,
+                ...kOzEcosystemSites.map(
+                  (site) => ListTile(
+                    dense: true,
+                    leading: Icon(site.icon, color: site.accentColor, size: 22),
+                    title: Text(
+                      site.code,
                       style: const TextStyle(
-                          fontSize: 10,
-                          color: Color(0xFFB91C1C),
-                          fontWeight: FontWeight.bold),
+                          fontWeight: FontWeight.bold, fontSize: 13.5),
                     ),
+                    subtitle: Text(
+                      site.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 11.5),
+                    ),
+                    trailing: const Icon(Icons.open_in_new_rounded,
+                        size: 16, color: Color(0xFF9CA3AF)),
                     onTap: () {
                       Navigator.pop(context);
-                      _openPillarBottomSheet(pillar);
+                      _openPortalWebView(url: site.url, title: site.code);
                     },
                   ),
                 ),
@@ -754,7 +849,168 @@ class _MainShellScreenState extends State<MainShellScreen> {
   }
 
   // ==========================================================================
-  // 1. HOME DASHBOARD (ENGAGING EXECUTIVE & LEARNING PORTAL)
+  // 0. DEDICATED 10 OZ ECOSYSTEM HUB PAGE (ALL 10 LINKS)
+  // ==========================================================================
+  Widget _buildEcosystemHubPage() {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFB91C1C),
+        foregroundColor: Colors.white,
+        title: const Text(
+          'ເຄືອຂ່າຍ 10 ເວັບໄຊ OZ Ecosystem',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16.5),
+        ),
+      ),
+      body: ListView.separated(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 92),
+        itemCount: kOzEcosystemSites.length + 1,
+        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFEF2F2),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: const Color(0xFFFECACA)),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.hub_rounded, color: Color(0xFFB91C1C), size: 28),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'ສູນລວມ 10 ເວັບໄຊຄວາມຮູ້ວິຊາການດ້ານການເງິນ, ການທະນາຄານ, ລະບົບຊຳລະ, ດິຈິຕອນ, ນິຕິກຳ, ສິນເຊື່ອ, ປະກັນໄພເງິນຝາກ, ຕະຫຼາດການເງິນ, DPI, ໄຊເບີ ແລະ AML/CFT',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: Color(0xFF7F1D1D),
+                        height: 1.4,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          final site = kOzEcosystemSites[index - 1];
+          return Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            child: InkWell(
+              onTap: () => _openPortalWebView(url: site.url, title: site.code),
+              borderRadius: BorderRadius.circular(16),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: site.isPrimary
+                        ? const Color(0xFFB91C1C)
+                        : const Color(0xFFE5E7EB),
+                    width: site.isPrimary ? 1.5 : 1.0,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.03),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: site.accentColor.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(site.icon, color: site.accentColor, size: 26),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: site.accentColor,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Text(
+                                  site.code,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              if (site.isPrimary) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xFFFEF2F2),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: const Text(
+                                    'ຫຼັກ',
+                                    style: TextStyle(
+                                      color: Color(0xFFB91C1C),
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            site.title,
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF111827),
+                              height: 1.35,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            site.url,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(Icons.arrow_forward_ios_rounded,
+                        size: 16, color: site.accentColor),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  // ==========================================================================
+  // 2. HOME DASHBOARD (WITH INTEGRATED 10 OZ ECOSYSTEM PORTALS)
   // ==========================================================================
   Widget _buildHomeDashboard() {
     final filteredPillars = _searchQuery.isEmpty
@@ -765,6 +1021,14 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 p.description
                     .toLowerCase()
                     .contains(_searchQuery.toLowerCase()))
+            .toList();
+
+    final filteredSites = _searchQuery.isEmpty
+        ? kOzEcosystemSites
+        : kOzEcosystemSites
+            .where((s) =>
+                s.code.toLowerCase().contains(_searchQuery.toLowerCase()) ||
+                s.title.toLowerCase().contains(_searchQuery.toLowerCase()))
             .toList();
 
     final double progressPercent = _completedDays.length / kSevenDaysPlan.length;
@@ -814,7 +1078,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text(
-                            'OZCIB.LA OFFICIAL HUB',
+                            'OZCIB.LA & OZ ECOSYSTEM',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 11,
@@ -947,12 +1211,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     ),
                     const SizedBox(height: 14),
 
-                    // Quick Impact Stats Strip (324 Q&A | 18 Countries | 12 Modules)
+                    // Quick Impact Stats Strip
                     Row(
                       children: [
-                        _buildStatChip('324 Q&A', 'ຄັງຖາມ-ຕອບ'),
+                        _buildStatChip('10 Portals', 'OZ Ecosystem'),
                         const SizedBox(width: 8),
-                        _buildStatChip('18+ ປະເທດ', 'ASEAN & ສາກົນ'),
+                        _buildStatChip('324 Q&A', 'ຄັງຖາມ-ຕອບ'),
                         const SizedBox(width: 8),
                         _buildStatChip('12 ໂມດູນ', 'ຫຼັກສູດວິຊາຊີບ'),
                       ],
@@ -986,7 +1250,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   child: TextField(
                     onChanged: (val) => setState(() => _searchQuery = val),
                     decoration: InputDecoration(
-                      hintText: 'ຄົ້ນຫາບົດຮຽນ, ນິຕິກຳ 224/ນຍ, 115/ທຫລ, ປະເທດ...',
+                      hintText: 'ຄົ້ນຫາບົດຮຽນ CIB ຫຼື ເວັບໄຊ OZ Ecosystem...',
                       hintStyle: const TextStyle(
                         color: Color(0xFF9CA3AF),
                         fontSize: 13.5,
@@ -1047,7 +1311,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
 
                 const SizedBox(height: 16),
 
-                // 324 Q&A Banner (3 Sets x 108 Q&A)
+                // 324 Q&A Banner
                 Material(
                   color: const Color(0xFFB91C1C),
                   borderRadius: BorderRadius.circular(18),
@@ -1106,7 +1370,68 @@ class _MainShellScreenState extends State<MainShellScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 22),
+
+                // ============================================================
+                // NEW SECTION: 10 OZ ECOSYSTEM KNOWLEDGE PORTALS
+                // ============================================================
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'ເຄືອຂ່າຍ 10 ເວັບໄຊ OZ Ecosystem',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              color: Color(0xFF111827),
+                            ),
+                          ),
+                          Text(
+                            'ເຊື່ອມຕໍ່ຄັງຄວາມຮູ້ວິຊາການຄົບທຸກຂະແໜງການ',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: Color(0xFF6B7280),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => setState(() => _selectedIndex = 0),
+                      child: const Text(
+                        'ເບິ່ງທັງໝົດ 10',
+                        style: TextStyle(
+                          color: Color(0xFFB91C1C),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: filteredSites.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: 1.38,
+                  ),
+                  itemBuilder: (context, index) {
+                    final site = filteredSites[index];
+                    return _buildEcosystemMiniCard(site);
+                  },
+                ),
+
+                const SizedBox(height: 22),
 
                 // Interactive 7 Days CIB Challenge Progress Card
                 Container(
@@ -1190,7 +1515,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
 
                 const SizedBox(height: 20),
 
-                // Quick Country Explorer (ASEAN & International)
+                // Quick Country Explorer
                 const Text(
                   'ສຳຫຼວດລະບົບ CIB ອາຊຽນ & ສາກົນ',
                   style: TextStyle(
@@ -1245,6 +1570,82 @@ class _MainShellScreenState extends State<MainShellScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildEcosystemMiniCard(OzEcosystemSite site) {
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: () => _openPortalWebView(url: site.url, title: site.code),
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: site.isPrimary
+                  ? const Color(0xFFFECACA)
+                  : const Color(0xFFE5E7EB),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.03),
+                blurRadius: 6,
+                offset: const Offset(0, 2),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: site.accentColor.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(site.icon, color: site.accentColor, size: 20),
+                  ),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: site.accentColor.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      site.code,
+                      style: TextStyle(
+                        color: site.accentColor,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                site.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1F2937),
+                  height: 1.25,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -1498,7 +1899,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
   }
 
   // ==========================================================================
-  // 2. CURRICULUM (7 DAYS + 12 MODULES + GLOSSARY)
+  // 1. CURRICULUM (7 DAYS + 12 MODULES + GLOSSARY)
   // ==========================================================================
   Widget _buildCurriculumAndGlossaryPage() {
     return DefaultTabController(
@@ -1522,7 +1923,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
         ),
         body: TabBarView(
           children: [
-            // Tab 1: 7 Days Interactive Checklist
             ListView.builder(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
               itemCount: kSevenDaysPlan.length,
@@ -1574,8 +1974,6 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 );
               },
             ),
-
-            // Tab 2: 12 Modules Professional Certification
             ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
               itemCount: kSitePillars[4].subTopics.length,
@@ -1607,13 +2005,12 @@ class _MainShellScreenState extends State<MainShellScreen> {
                         style: const TextStyle(fontSize: 12)),
                     trailing: const Icon(Icons.arrow_forward_ios_rounded,
                         size: 15, color: Color(0xFFB91C1C)),
-                    onTap: () => _openPortalWebView(title: mod.title),
+                    onTap: () =>
+                        _openPortalWebView(url: mod.url, title: mod.title),
                   ),
                 );
               },
             ),
-
-            // Tab 3: CIB Glossary
             ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 90),
               itemCount: kGlossaryItems.length,
@@ -1764,7 +2161,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
   }
 
   // ==========================================================================
-  // 4. CONTACT & SOCIAL CHANNELS FROM OZCIB.LA
+  // 4. CONTACT & SOCIAL CHANNELS
   // ==========================================================================
   Widget _buildContactPage() {
     return Scaffold(
@@ -1806,7 +2203,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'ແຫຼ່ງຄວາມຮູ້ວິຊາການດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ ສປປ ລາວ, ອາຊຽນ ແລະ ສາກົນ',
+                  'ແຫຼ່ງຄວາມຮູ້ວິຊາການດ້ານວຽກງານຂໍ້ມູນຂ່າວສານສິນເຊື່ອ & ເຄືອຂ່າຍ 10 ເວັບໄຊ OZ Ecosystem',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Color(0xFF6B7280), fontSize: 12.5),
                 ),
@@ -1862,7 +2259,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
 }
 
 // ============================================================================
-// PORTAL IN-APP WEBVIEW
+// PORTAL IN-APP WEBVIEW (SUPPORTS ALL 10 OZ ECOSYSTEM GOOGLE SITES)
 // ============================================================================
 
 class PortalWebViewPage extends StatefulWidget {
@@ -1917,7 +2314,9 @@ class _PortalWebViewPageState extends State<PortalWebViewPage> {
           },
           onNavigationRequest: (NavigationRequest request) async {
             final uri = Uri.parse(request.url);
-            if (!request.url.contains('sites.google.com/view/ozcib-la') &&
+            // Keep all Google Sites (ozcib-la, ozpay-la, ozbank, ozdx-la, ozreg-la,
+            // ozdi-la, ozfinmarket-la, ozdpi-la, ozcyber-la, ozaml-la) inside the app
+            if (!request.url.contains('sites.google.com') &&
                 !request.url.contains('google.com')) {
               if (await canLaunchUrl(uri)) {
                 await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -1937,6 +2336,59 @@ class _PortalWebViewPageState extends State<PortalWebViewPage> {
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
+  }
+
+  void _showQuickSiteSwitcher() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (_) => Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'ສະຫຼັບໄປຫາເວັບໄຊອື່ນໃນ OZ Ecosystem',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 320,
+              child: ListView.builder(
+                itemCount: kOzEcosystemSites.length,
+                itemBuilder: (context, idx) {
+                  final site = kOzEcosystemSites[idx];
+                  return ListTile(
+                    dense: true,
+                    leading: Icon(site.icon, color: site.accentColor),
+                    title: Text(site.code,
+                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    subtitle: Text(site.title,
+                        maxLines: 1, overflow: TextOverflow.ellipsis),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _controller.loadRequest(Uri.parse(site.url));
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -1965,16 +2417,16 @@ class _PortalWebViewPageState extends State<PortalWebViewPage> {
                     const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
               ),
               const Text(
-                'OZCIB.LA Portal',
+                'OZ Ecosystem Knowledge Portal',
                 style: TextStyle(fontSize: 11, color: Color(0xFFFEE2E2)),
               ),
             ],
           ),
           actions: [
             IconButton(
-              tooltip: 'ໜ້າຫຼັກ OZCIB.LA',
-              icon: const Icon(Icons.home_rounded),
-              onPressed: () => _controller.loadRequest(Uri.parse(kHomeUrl)),
+              tooltip: 'ສະຫຼັບ 10 ເວັບໄຊ OZ',
+              icon: const Icon(Icons.apps_rounded),
+              onPressed: _showQuickSiteSwitcher,
             ),
             IconButton(
               tooltip: 'ໂຫຼດໃໝ່',
